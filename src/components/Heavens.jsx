@@ -7,11 +7,11 @@ import { ConstellationField } from "./ConstellationField.jsx";
 export function Heavens() {
   const size = 900, c = size / 2;
   return (
-    <div className="td-heavens" aria-hidden="true">
+    <div className="heavens" aria-hidden="true">
       <ConstellationField />
-      <div className="td-sky-wheel">
+      <div className="heavens-wheel">
         <CelestialWheel size={760} />
-        <svg className="td-moon-ring" viewBox={`0 0 ${size} ${size}`}>
+        <svg className="heavens-moons" viewBox={`0 0 ${size} ${size}`}>
           <circle cx={c} cy={c} r={c - 30} fill="none" stroke={T.SKY_INK} strokeWidth="0.6" strokeDasharray="2 6" />
           {Array.from({ length: 12 }, (_, i) => {
             const a = -Math.PI / 2 + (i / 12) * Math.PI * 2, x = c + Math.cos(a) * (c - 30), y = c + Math.sin(a) * (c - 30);

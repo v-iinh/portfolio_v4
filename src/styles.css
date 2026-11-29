@@ -1,57 +1,216 @@
-/* All styles for the site. Colours are variables at the top of .tp-root. */
-.tp-root {
-  color-scheme: dark;
-  --paper: #0a0a0b;
-  --card: #111111;
-  --rule: rgba(200, 205, 212, 0.2);
-  --gold: #c8a55a;
-  /* text, from loudest to quietest: titles, eyebrows, body, italic lines, taglines and links, dates and labels */
-  --ink: #ac9d85;
-  --rust: #c8a55a;
-  --body: #ac9d85;
-  --sub: #ac9d85;
-  --soft: #ac9d85;
-  --muted: #8f8b82;
-  --display: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
-  --text: "EB Garamond", "Iowan Old Style", Georgia, serif;
-  --ease: cubic-bezier(0.65, 0, 0.35, 1);
+/* =============================================================================
+   Vinh Tran — tarot deck portfolio
+
+    1. Design tokens       type, spacing, shape, motion, layers (shared by both themes)
+    2. Themes              every colour, shadow and texture: dark, then light
+    3. Base                page reset, utilities, focus
+    4. Layout              the app, its frame and the masthead
+    5. Typography          eyebrow, titles, rising letters
+    6. Sky                 dust, constellations, the celestial wheel
+    7. Deck                the box, its lid and the card backs that peek out
+    8. Cards               the spread, hover life, labels, the hint
+    9. Engravings          line drawing and the drawings' own motion
+   10. Flight and page     the card that flips into a page, and its content
+   11. Theme toggle        the sun and moon on the bottom edge of the frame
+   12. Cursor light        the light that replaces the mouse pointer
+   13. Page backdrops      each page scene's slow motion
+   14. View transitions    the day/night reveal
+   15. Shared keyframes
+   16. Responsive          narrow screens, then short screens
+   17. Accessibility       pointer types, forced colours
+
+   To restyle a theme, edit only section 2. Colours drawn in JavaScript (the engravings and the
+   canvases) live in src/theme.js; values that must agree are marked "matches theme.js".
+   ============================================================================= */
+
+
+/* 1. Design tokens ============================================================ */
+
+:root {
+  /* type */
+  --font-display: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --font-text: "EB Garamond", "Iowan Old Style", Georgia, serif;
+
+  --text-meta: 12px;
+  --text-eyebrow: 13px;
+  --text-sub: 16px;
+  --text-body: 17px;
+  --text-nav: 18px;
+  --text-lead: 19px;
+  --text-entry-title: 25px;
+  --text-display: clamp(34px, min(7vw, 8.4vh), 84px);
+  --text-page-title: clamp(46px, 6vw, 76px);
+
+  --leading-tight: 1;
+  --leading-body: 1.65;
+  --tracking-display: -0.005em;
+  --tracking-eyebrow: 0.3em;
+  --tracking-meta: 0.18em;
+
+  /* spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+
+  /* shape */
+  --rule-width: 1px;
+  --rule-inset: -6px; /* the inner line of the double rule around the frame and each page */
+  --radius-focus: 2px;
+  --radius-button: 3px;
+  --radius-box: 6px;
+  --radius-page: 12px;
+
+  /* motion */
+  --ease: cubic-bezier(0.65, 0, 0.35, 1); /* matches FLIGHT_EASE in App.jsx */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  position: relative;
-  height: 100vh;
-  height: 100dvh;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--text);
+  --dur-1: 0.5s;
+  --dur-2: 0.6s;
+  --dur-3: 0.7s;
+  --dur-4: 0.8s;
+  --dur-5: 0.9s;
+  --dur-6: 1.2s;
+
+  /* layers */
+  --z-sky: 0;
+  --z-frame: 1;
+  --z-toggle: 6;
+  --z-overlay: 20;
+  --z-flight: 21;
+  --z-cursor: 60;
+}
+
+
+/* 2. Themes =================================================================== */
+
+/* ---- dark: black, silver and muted gold (the default) ---- */
+.app {
+  color-scheme: dark;
+
+  /* surfaces */
+  --color-paper: #0a0a0b;        /* matches META in theme.js */
+  --color-card-stock: #0f0e0d;   /* matches PAPER in theme.js */
+  --color-rule: rgba(200, 205, 212, 0.2);
+  --color-rule-faint: rgba(200, 205, 212, 0.08);
+
+  /* text, loudest to quietest */
+  --color-text: #ac9d85;         /* titles, the close button, focus rings */
+  --color-accent: #c8a55a;       /* eyebrows and the theme toggle */
+  --color-text-soft: #ac9d85;    /* the hint and the card labels */
+  --color-text-body: #8f8b82;    /* page lead, entries and links */
+  --color-text-muted: #8f8b82;   /* dates and page navigation */
+
+  /* the deck box (matches LINE and BOX in theme.js) */
+  --box-line: #d2b068;
+  --box-body: linear-gradient(90deg, #030303, #181818 40%, #0d0d0d 62%, #020202);
+
+  /* shadows */
+  --shadow-floor: rgba(0, 0, 0, 0.66);
+  --shadow-box: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
+  --shadow-peek: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
+  --shadow-card: 0 8px 16px rgba(0, 0, 0, 0.31), 0 1px 2px rgba(0, 0, 0, 0.44);
+  --shadow-card-lifted: 0 30px 40px rgba(0, 0, 0, 0.48), 0 3px 6px rgba(0, 0, 0, 0.4);
+  --shadow-flight: 0 2px 4px rgba(0, 0, 0, 0.33), 0 30px 60px rgba(0, 0, 0, 0.48);
+
+  /* washes and light */
+  --overlay: rgba(5, 5, 6, 0.74);           /* behind an open page */
+  --card-mute: rgba(8, 8, 9, 0.6);          /* over the cards that aren't hovered */
+  --sheen-color: rgba(255, 232, 180, 0.3);  /* the band of light that sweeps across a card */
+  --glare-color: rgba(255, 226, 160, 0.22); /* the light that follows the pointer on a card */
+  --glare-reach: 50%;
+  --light-blend: screen;                    /* how the sheens and glare mix with the card */
+  --backdrop-opacity: 0.26;                 /* each page's engraved scene */
+
+  /* paper texture: fine horizontal lines, a soft central glow, and grain */
+  --texture-line: rgba(210, 214, 222, 0.045);
+  --texture-line-page: rgba(210, 214, 222, 0.04);
+  --texture-glow: rgba(200, 205, 214, 0.07);
+  --texture-glow-page: rgba(200, 205, 214, 0.06);
+  --texture-glow-reach: 62%;
+  --texture-grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.86 0 0 0 0 0.87 0 0 0 0 0.9 0 0 0 .06 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+
+  /* cursor light */
+  --cursor-halo: radial-gradient(circle, rgba(236, 206, 138, 0.2) 0%, rgba(214, 218, 226, 0.08) 32%, transparent 68%);
+  --cursor-halo-blend: screen;
+  --cursor-halo-opacity: 0.85;
+  --cursor-core: radial-gradient(circle, #f1e2ba 0%, #e2c98e 40%, rgba(200, 165, 90, 0.5) 64%, transparent 100%);
+  --cursor-core-glow: 0 0 5px 1px rgba(236, 206, 138, 0.35);
+  /* Over the dark deck box the cursor can crossfade to a pale glow made from the paper colour:
+     0 keeps the usual cursor there, 1 swaps to the glow. */
+  --cursor-swap-on-dark: 0;
+  --cursor-lit-halo: radial-gradient(circle, color-mix(in srgb, var(--color-paper) 28%, transparent) 0%, color-mix(in srgb, var(--color-paper) 10%, transparent) 32%, transparent 68%);
+  --cursor-lit-core: radial-gradient(circle, var(--color-paper) 0%, var(--color-paper) 40%, color-mix(in srgb, var(--color-paper) 55%, transparent) 64%, transparent 100%);
+  --cursor-lit-glow: 0 0 6px 2px color-mix(in srgb, var(--color-paper) 45%, transparent);
+}
+
+/* ---- light: paper and ink ---- */
+.app[data-theme="light"] {
+  color-scheme: light;
+
+  --color-paper: #eee7d7;
+  --color-card-stock: #f7f2e7;
+  --color-rule: rgba(42, 38, 33, 0.22);
+  --color-rule-faint: rgba(42, 38, 33, 0.08);
+
+  --color-text: #2a2621;
+  --color-accent: #7a4b3a;
+  --color-text-soft: #5f584e;
+  --color-text-body: #00000090;  /* black at about 56%, a soft black on the cream paper */
+  --color-text-muted: #6a6257;
+
+  --box-line: #efe6d2;
+  --box-body: linear-gradient(90deg, #1e1b18, #332e28 40%, #2a2621 62%, #171512);
+
+  --shadow-floor: rgba(42, 38, 33, 0.3);
+  --shadow-box: drop-shadow(0 6px 10px rgba(42, 38, 33, 0.25));
+  --shadow-peek: drop-shadow(0 2px 3px rgba(42, 38, 33, 0.25));
+  --shadow-card: 0 8px 16px rgba(42, 38, 33, 0.14), 0 1px 2px rgba(42, 38, 33, 0.2);
+  --shadow-card-lifted: 0 30px 40px rgba(42, 38, 33, 0.22), 0 3px 6px rgba(42, 38, 33, 0.18);
+  --shadow-flight: 0 2px 4px rgba(42, 38, 33, 0.15), 0 30px 60px rgba(42, 38, 33, 0.22);
+
+  --overlay: rgba(238, 231, 215, 0.7);
+  --card-mute: rgba(238, 231, 215, 0.62);
+  --sheen-color: rgba(255, 250, 235, 0.85);
+  --glare-color: rgba(255, 255, 255, 0.95);
+  --glare-reach: 48%;
+  --light-blend: soft-light;
+  --backdrop-opacity: 0.24;
+
+  --texture-line: rgba(42, 38, 33, 0.055);
+  --texture-line-page: rgba(42, 38, 33, 0.05);
+  --texture-glow: rgba(255, 252, 244, 0.75);
+  --texture-glow-page: rgba(255, 252, 244, 0.8);
+  --texture-glow-reach: 65%;
+  --texture-grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.16 0 0 0 0 0.15 0 0 0 0 0.13 0 0 0 .07 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+
+  --cursor-halo: radial-gradient(circle, rgba(122, 75, 58, 0.16) 0%, rgba(42, 38, 33, 0.06) 34%, transparent 68%);
+  --cursor-halo-blend: multiply;
+  --cursor-halo-opacity: 0.9;
+  --cursor-core: radial-gradient(circle, #2a2621 0%, #2a2621 40%, rgba(122, 75, 58, 0.5) 64%, transparent 100%);
+  --cursor-core-glow: 0 0 5px 1px rgba(122, 75, 58, 0.25);
+  --cursor-swap-on-dark: 1;
+}
+
+
+/* 3. Base ===================================================================== */
+
+/* the homepage is exactly one screen; only an opened page scrolls */
+html,
+body {
+  margin: 0;
   overflow: hidden;
-  background-image: repeating-linear-gradient(
-      0deg,
-      rgba(210, 214, 222, 0.045) 0,
-      rgba(210, 214, 222, 0.045) 1px,
-      transparent 1px,
-      transparent 4px
-    ),
-    radial-gradient(
-      ellipse at 50% 40%,
-      rgba(200, 205, 214, 0.07),
-      transparent 62%
-    ),
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.86 0 0 0 0 0.87 0 0 0 0 0.9 0 0 0 .06 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
-  padding: 14px 14px 30px;
+}
+
+.app,
+.app * {
   box-sizing: border-box;
 }
-.tp-root * {
-  box-sizing: border-box;
-}
-.tp-sky {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
-}
+
 .sr-only {
-  position: absolute !important;
+  position: absolute;
   width: 1px;
   height: 1px;
   padding: 0;
@@ -61,413 +220,155 @@
   white-space: nowrap;
   border: 0;
 }
-.tp-frame {
+
+/* one focus ring for every button and link; components can adjust it with a single class */
+:where(.app) :is(button, a):focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+  border-radius: var(--radius-focus);
+}
+
+
+/* 4. Layout =================================================================== */
+
+.app {
   position: relative;
-  z-index: 1;
-  height: 100%;
-  border: 1px solid var(--rule);
-  outline: 1px solid rgba(200, 205, 212, 0.08);
-  outline-offset: -6px;
-  padding: 20px 24px 28px;
-  animation: tp-fade 1.2s ease both;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  padding: 14px 14px 30px;
+  font-family: var(--font-text);
+  color: var(--color-text);
+  background-color: var(--color-paper);
+  background-image:
+    repeating-linear-gradient(0deg, var(--texture-line) 0 1px, transparent 1px 4px),
+    radial-gradient(ellipse at 50% 40%, var(--texture-glow), transparent var(--texture-glow-reach)),
+    var(--texture-grain);
+}
+
+/* the double rule shared by the frame and each page */
+.frame,
+.page-frame {
+  border: var(--rule-width) solid var(--color-rule);
+  outline: var(--rule-width) solid var(--color-rule-faint);
+  outline-offset: var(--rule-inset);
+}
+
+.frame {
+  position: relative;
+  z-index: var(--z-frame);
   display: flex;
   flex-direction: column;
+  height: 100%;
+  padding: 20px var(--space-5) 28px;
+  animation: fade-in var(--dur-6) ease both;
 }
-.tp-head {
+
+/* the heading: the name, or the hovered card's page, crossfading in one grid cell */
+.masthead {
   position: relative;
   flex: none;
   display: grid;
   justify-items: center;
-  text-align: center;
   margin-top: 10px;
-  padding: 0 8px;
+  padding: 0 var(--space-2);
+  text-align: center;
 }
-.td-head-layer {
-  grid-area: 1/1;
+
+.masthead-layer {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
   opacity: 0;
   transform: translateY(6px);
   filter: blur(2px);
   pointer-events: none;
-  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease),
-    filter 0.7s var(--ease);
+  transition: opacity var(--dur-3) var(--ease), transform var(--dur-3) var(--ease), filter var(--dur-3) var(--ease);
 }
-.td-head-layer.on {
+
+.masthead-layer.is-on {
   opacity: 1;
   transform: none;
   filter: none;
   pointer-events: auto;
 }
-.td-h1 {
+
+.masthead-layer:first-child .eyebrow {
+  animation: rise-in 1s var(--ease-out) both;
+}
+
+
+/* 5. Typography =============================================================== */
+
+.eyebrow {
   margin: 0;
-  font-family: var(--display);
-  font-weight: 500;
-  font-size: clamp(34px, min(7vw, 8.4vh), 84px);
-  line-height: 1;
-  letter-spacing: -0.005em;
-}
-.tp-swap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-}
-.td-head-layer:first-child .tp-eyebrow {
-  animation: tp-in 1s var(--ease-out) both;
-}
-@keyframes tp-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-    filter: blur(3px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-    filter: none;
-  }
-}
-@keyframes tp-fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-.tp-eyebrow {
-  margin: 0;
-  font-size: 13px;
-  letter-spacing: 0.3em;
+  font-size: var(--text-eyebrow);
+  letter-spacing: var(--tracking-eyebrow);
   text-transform: uppercase;
-  color: var(--rust);
+  color: var(--color-accent);
 }
-.tp-root h1,
-.td-page h2 {
+
+.display-title,
+.page-title {
   margin: 0;
-  font-family: var(--display);
+  font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(34px, min(7vw, 8.4vh), 84px);
-  line-height: 1;
-  letter-spacing: -0.005em;
-}
-.tp-root:not([data-theme="light"]) h1 {
-  color: var(--body);
-}
-.tp-letters {
-  display: inline-block;
-}
-.tp-letters span {
-  display: inline-block;
-  animation: tp-letter 0.9s var(--ease-out) both;
-}
-@keyframes tp-letter {
-  from {
-    opacity: 0;
-    transform: translateY(0.35em);
-    filter: blur(4px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-    filter: none;
-  }
-}
-.tp-svg {
-  display: block;
-  width: 100%;
-  height: 100%;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+  color: var(--color-text);
 }
 
-/* engraving draws itself, and the quiet living details */
-.tp-drawing .tp-ink {
-  animation: tp-draw 1.8s var(--ease) both;
-  animation-delay: calc(var(--card-delay, 0ms) + var(--d, 0ms));
-}
-.tp-drawing [fill^="url"]:not(.tp-ink) {
-  animation: tp-fillin 1.2s ease both;
-  animation-delay: calc(var(--card-delay, 0ms) + 1000ms);
-}
-.tp-drawing text {
-  animation: tp-fade 1.2s ease both;
-  animation-delay: calc(var(--card-delay, 0ms) + 900ms);
-}
-.tp-drawing .tp-ink[fill^="url"] {
-  animation: tp-draw 1.8s var(--ease) both, tp-fillin 1.2s ease both;
-  animation-delay: calc(var(--card-delay, 0ms) + var(--d, 0ms)),
-    calc(var(--card-delay, 0ms) + 1100ms);
-}
-@keyframes tp-draw {
-  0% {
-    stroke-dasharray: 1 1;
-    stroke-dashoffset: 1;
-  }
-  99% {
-    stroke-dasharray: 1 1;
-    stroke-dashoffset: 0;
-  }
-  100% {
-    stroke-dasharray: none;
-    stroke-dashoffset: 0;
-  }
-}
-@keyframes tp-fillin {
-  from {
-    fill-opacity: 0;
-  }
-  to {
-    fill-opacity: 1;
-  }
-}
-.tp-spin,
-.tp-spin-slow,
-.tp-spin-rev,
-.tp-pulse,
-.tp-sway {
-  transform-box: view-box;
-}
-.tp-spin {
-  animation: tp-spin 30s linear infinite;
-}
-.tp-spin-slow {
-  animation: tp-spin 70s linear infinite;
-}
-.tp-spin-rev {
-  animation: tp-spin 90s linear infinite reverse;
-}
-@keyframes tp-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-.tp-pulse {
-  animation: tp-pulse 4.4s ease-in-out infinite;
-}
-/* the Hermit: the lantern swings from its hook, its glow breathes, mist drifts across the slopes */
-.tp-swing,
-.tp-glow {
-  transform-box: view-box;
-}
-.tp-swing {
-  animation: tp-swing 4.2s ease-in-out infinite;
-}
-@keyframes tp-swing {
-  0%,
-  100% {
-    transform: rotate(0);
-  }
-  25% {
-    transform: rotate(5deg);
-  }
-  75% {
-    transform: rotate(-5deg);
-  }
-}
-.tp-glow {
-  animation: tp-glow 3.4s ease-in-out infinite;
-}
-@keyframes tp-glow {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  50% {
-    transform: scale(1.14);
-    opacity: 0.65;
-  }
-}
-.tp-mist {
-  animation: tp-mist 5s linear infinite;
-}
-/* the Magician: light flows around the infinity sign; the Sun: birds glide */
-.tp-flow {
-  animation: tp-flow 4.5s linear infinite;
-}
-@keyframes tp-flow {
-  to {
-    stroke-dashoffset: -100;
-  }
-}
-.tp-glide {
-  animation: tp-glide 5s ease-in-out infinite;
-}
-@keyframes tp-glide {
-  0%,
-  100% {
-    transform: translate(0, 0);
-  }
-  50% {
-    transform: translate(7px, -4px);
-  }
-}
-.tp-mist-rev {
-  animation-direction: reverse;
-  animation-duration: 7s;
-}
-@keyframes tp-mist {
-  to {
-    transform: translateX(-40px);
-  }
-}
-/* the box's sun turns while the box is hovered or focused */
-.db-sun {
-  transform-box: view-box;
-  animation: tp-spin 16s linear infinite;
-  animation-play-state: paused;
-}
-.td-box:hover .db-sun,
-.td-box:focus-visible .db-sun {
-  animation-play-state: running;
-}
-@keyframes tp-pulse {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.06);
-  }
-}
-.tp-twinkle {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: tp-twinkle 3.6s ease-in-out infinite;
-}
-@keyframes tp-twinkle {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  50% {
-    transform: scale(0.6) rotate(20deg);
-    opacity: 0.55;
-  }
-}
-.tp-flicker {
-  animation: tp-flicker 3s ease-in-out infinite;
-}
-@keyframes tp-flicker {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  30% {
-    opacity: 0.75;
-  }
-  55% {
-    opacity: 0.95;
-  }
-  75% {
-    opacity: 0.8;
-  }
-}
-.tp-shimmer {
-  animation: tp-shimmer 3.2s linear infinite;
-}
-@keyframes tp-shimmer {
-  to {
-    stroke-dashoffset: -14;
-  }
-}
-.tp-sway {
-  animation: tp-sway 6s ease-in-out infinite;
-}
-@keyframes tp-sway {
-  0%,
-  100% {
-    transform: rotate(-3deg);
-  }
-  50% {
-    transform: rotate(3deg);
-  }
-}
-.tp-sheen {
-  position: absolute;
-  inset: -20% -60%;
-  pointer-events: none;
-  opacity: 0;
-  background: linear-gradient(
-    105deg,
-    transparent 40%,
-    rgba(255, 232, 180, 0.3) 50%,
-    transparent 60%
-  );
-  mix-blend-mode: screen;
-}
-.settled .tp-sheen {
-  animation: tp-sweep 1.6s var(--ease) both;
-}
-@keyframes tp-sweep {
-  from {
-    opacity: 1;
-    transform: translateX(-45%);
-  }
-  to {
-    opacity: 0;
-    transform: translateX(45%);
-  }
-}
-.tp-wheel {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-.tp-wheel-outer {
-  transform-box: view-box;
-  animation: tp-spin 160s linear infinite;
-}
-.tp-wheel-inner {
-  transform-box: view-box;
-  animation: tp-spin 110s linear infinite reverse;
-}
-.tp-moons {
-  display: flex;
-  justify-content: center;
-  gap: clamp(8px, 2.4vw, 22px);
-}
-.tp-moons svg {
-  width: 26px;
-  height: 26px;
-  animation: tp-bob 6s ease-in-out infinite;
-}
-@keyframes tp-bob {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-4px);
-  }
+.display-title {
+  font-size: var(--text-display);
 }
 
-/* the muted sky: always there, never changes */
-.td-heavens {
+.page-title {
+  margin-top: 14px;
+  font-size: var(--text-page-title);
+}
+
+/* headings rise in letter by letter (Letters.jsx) */
+.letters,
+.letters span {
+  display: inline-block;
+}
+
+.letters span {
+  animation: letter-in var(--dur-5) var(--ease-out) both;
+}
+
+
+/* 6. Sky ====================================================================== */
+
+.dust,
+.heavens {
   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: var(--z-sky);
   pointer-events: none;
-  overflow: hidden;
-  animation: tp-fade 2s var(--ease) both;
 }
-.td-field {
+
+.dust {
+  width: 100%;
+  height: 100%;
+}
+
+.heavens {
+  overflow: hidden;
+  animation: fade-in 2s var(--ease) both;
+}
+
+.constellations,
+.heavens-moons {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
-.td-con-line {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  opacity: 0.55;
-  animation: td-con 3.2s var(--ease) both;
-}
-@keyframes td-con {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-.td-sky-wheel {
+
+.heavens-wheel {
   position: absolute;
   left: 50%;
   top: 54%;
@@ -476,527 +377,698 @@
   transform: translate(-50%, -50%);
   opacity: 0.11;
 }
-.td-sky-wheel .tp-wheel {
+
+.heavens-wheel .wheel {
   position: absolute;
   inset: 9%;
   width: 82%;
   height: 82%;
 }
-.td-moon-ring {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  animation: tp-spin 400s linear infinite;
+
+.heavens-moons {
+  animation: spin 400s linear infinite;
 }
 
-/* the spread */
-.td-main {
+.wheel {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.wheel-outer {
+  animation: spin 160s linear infinite;
+}
+
+.wheel-inner {
+  animation: spin 110s linear infinite reverse;
+}
+
+
+/* 7. Deck =====================================================================
+   Everything is sized in card widths: App.jsx sets --c on .deck. The opening and closing
+   durations here and the transition delays in App.jsx are one choreographed sequence,
+   so change them together. */
+
+.deck-area {
   position: relative;
   flex: 1;
   min-height: 0;
 }
-.td-lift {
-  position: absolute;
-  inset: 0;
-  transition: transform 1150ms var(--ease);
-}
-.td-lift.still {
-  transition: none !important;
-}
-.td-stage {
+
+.deck {
+  --card-h: calc(var(--c) * 1.733);
+  --card-radius: calc(var(--c) * 0.057);
+  --box-w: calc(var(--c) * 1.22);
+  --box-h: calc(var(--c) * 1.9);
   position: absolute;
   left: 50%;
-  bottom: 40px;
+  bottom: var(--space-7);
   width: calc(var(--c) * 6.2);
   height: calc(var(--c) * 4.9);
   transform: translateX(-50%);
 }
-.td-stage.narrow {
+
+.deck.is-rows {
   width: calc(var(--c) * 3.4);
   height: calc(var(--c) * 6.6);
 }
-.td-floor {
+
+/* while closed, the whole deck rises to the middle of the screen */
+.deck-lift {
+  position: absolute;
+  inset: 0;
+  transition: transform 1150ms var(--ease);
+}
+
+.deck-lift.is-still {
+  transition: none;
+}
+
+/* the floor shadow, lid, box and cards all centre on the box */
+.deck-shadow,
+.deck-lid-hinge,
+.deck-box,
+.peek,
+.card-rise {
   position: absolute;
   left: 50%;
+}
+
+.deck-shadow {
   bottom: calc(var(--c) * -0.07);
   width: calc(var(--c) * 1.8);
   height: calc(var(--c) * 0.2);
   margin-left: calc(var(--c) * -0.9);
-  background: radial-gradient(
-    ellipse at 50% 50%,
-    rgba(0, 0, 0, 0.66),
-    rgba(0, 0, 0, 0) 70%
-  );
+  background: radial-gradient(ellipse at 50% 50%, var(--shadow-floor), transparent 70%);
 }
-.td-lid-wrap {
-  position: absolute;
-  left: 50%;
-  bottom: calc(var(--c) * 1.9);
-  width: calc(var(--c) * 1.22);
-  height: calc(var(--c) * 0.28);
-  margin-left: calc(var(--c) * -0.61);
-  perspective: 700px;
+
+.deck-lid-hinge {
   z-index: 0;
+  bottom: var(--box-h);
+  width: var(--box-w);
+  height: calc(var(--c) * 0.28);
+  margin-left: calc(var(--box-w) / -2);
+  perspective: 700px;
 }
-.td-lid {
+
+.deck-lid {
   position: absolute;
   inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  background: linear-gradient(
-    90deg,
-    #030303,
-    #181818 40%,
-    #0d0d0d 62%,
-    #020202
-  );
+  background: var(--box-body);
+  border-bottom: 1px solid var(--box-line);
   border-radius: 5px 5px 1px 1px;
-  border-bottom: 1px solid #d2b068;
   transform-origin: 50% 100%;
   transition: transform 950ms var(--ease);
 }
-.td-lid span {
+
+.deck.is-open .deck-lid {
+  transform: rotateX(76deg);
+}
+
+/* the lid's engraved rule and diamond */
+.deck-lid span,
+.deck-lid i {
+  background: var(--box-line);
+}
+
+.deck-lid span {
   width: 34%;
   height: 1px;
-  background: #d2b068;
   opacity: 0.8;
 }
-.td-lid i {
+
+.deck-lid i {
   position: absolute;
   width: 5px;
   height: 5px;
-  background: #d2b068;
   transform: rotate(45deg);
 }
-.open .td-lid {
-  transform: rotateX(76deg);
-}
-.td-box {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
+
+.deck-box {
   z-index: 3;
-  width: calc(var(--c) * 1.22);
-  height: calc(var(--c) * 1.9);
-  margin-left: calc(var(--c) * -0.61);
+  bottom: 0;
+  width: var(--box-w);
+  height: var(--box-h);
+  margin-left: calc(var(--box-w) / -2);
   padding: 0;
   border: 0;
   background: none;
   cursor: pointer;
-  transition: transform 0.9s var(--ease);
-  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
+  filter: var(--shadow-box);
+  transition: transform var(--dur-5) var(--ease);
 }
-.td-box:hover {
+
+.deck-box:hover {
   transform: translateY(-4px);
 }
-.td-box-body {
+
+.deck-box:focus-visible {
+  outline-offset: 6px;
+}
+
+/* a round notch in the top edge, where the cards come out */
+.deck-box-body {
+  --notch: radial-gradient(circle at 50% 0%, transparent calc(var(--c) * 0.13), #000 calc(var(--c) * 0.13 + 0.5px));
   position: absolute;
   inset: 0;
   display: block;
-  border-radius: 6px;
   overflow: hidden;
-  -webkit-mask-image: radial-gradient(
-    circle at 50% 0%,
-    transparent calc(var(--c) * 0.13),
-    #000 calc(var(--c) * 0.13 + 0.5px)
-  );
-  mask-image: radial-gradient(
-    circle at 50% 0%,
-    transparent calc(var(--c) * 0.13),
-    #000 calc(var(--c) * 0.13 + 0.5px)
-  );
+  border-radius: var(--radius-box);
+  -webkit-mask-image: var(--notch);
+  mask-image: var(--notch);
 }
-.td-card,
-.td-rise {
-  position: absolute;
-  left: 50%;
+
+/* the box's sun turns while the box is hovered or focused */
+.deck-box-sun {
+  animation: spin 16s linear infinite paused;
+}
+
+.deck-box:hover .deck-box-sun,
+.deck-box:focus-visible .deck-box-sun {
+  animation-play-state: running;
+}
+
+/* the card backs that peek out of the open box, and the slots the five cards rise from */
+.peek,
+.card-rise {
   bottom: calc(var(--c) * 0.06);
-  width: var(--c);
-  height: calc(var(--c) * 1.733);
-  margin-left: calc(var(--c) * -0.5);
   display: block;
+  width: var(--c);
+  height: var(--card-h);
+  margin-left: calc(var(--c) * -0.5);
   pointer-events: none;
 }
-.td-peek {
+
+.peek {
   z-index: 1;
+  filter: var(--shadow-peek);
   transition: transform 900ms var(--ease);
-  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
 }
-.td-peek .tp-svg {
-  border-radius: calc(var(--c) * 0.057);
+
+.peek .art-svg {
+  border-radius: var(--card-radius);
 }
-.td-rise {
+
+
+/* 8. Cards ====================================================================
+   Each card has three layers: .card-rise lifts it out of the box, .card-spread fans it out,
+   and .card is the button, which never moves, so the hover can't flicker. Everything that
+   moves on hover lives inside .card-body. */
+
+.card-rise {
   z-index: 2;
   transition: transform 950ms var(--ease);
 }
-.td-spread {
+
+.card-spread {
   position: absolute;
   inset: 0;
   display: block;
   pointer-events: none;
   transition: transform 1050ms var(--ease);
 }
-.settled .td-spread {
-  transition: transform 0.9s var(--ease);
+
+.deck.is-settled .card-spread {
+  transition: transform var(--dur-5) var(--ease);
 }
-.td-spread.hot {
+
+.card-spread.is-hot {
   z-index: 3;
 }
-/* the button is a still hit area; everything that moves lives inside it */
-.td-face {
+
+.card {
+  --rx: 0deg; /* tilt, set by App.jsx */
+  --ry: 0deg;
   position: absolute;
   inset: 0;
+  display: block;
   padding: 0;
   border: 0;
+  border-radius: var(--card-radius);
   background: none;
   cursor: pointer;
   pointer-events: auto;
-  display: block;
-  border-radius: calc(var(--c) * 0.057);
   perspective: 900px;
-  --rx: 0deg;
-  --ry: 0deg;
 }
-.td-card-body {
-  position: absolute;
-  inset: 0;
-  display: block;
-  border-radius: calc(var(--c) * 0.057);
-  overflow: hidden;
-  background: #0f0e0d;
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.31), 0 1px 2px rgba(0, 0, 0, 0.44);
-  transform: translateY(0) rotateX(var(--rx)) rotateY(var(--ry)) scale(1);
-  transition: transform 0.55s var(--ease-out), box-shadow 0.9s var(--ease);
-}
-.td-face-art {
-  position: absolute;
-  inset: 0;
-  display: block;
-}
-.settled .td-face.lifted .td-card-body {
-  transform: translateY(-9%) rotateX(var(--rx)) rotateY(var(--ry)) scale(1.06);
-  box-shadow: 0 30px 40px rgba(0, 0, 0, 0.48), 0 3px 6px rgba(0, 0, 0, 0.4);
-}
-.td-face.is-away {
+
+.card.is-away {
   opacity: 0;
 }
-.td-face:focus-visible {
+
+/* the focus ring goes around the drawn card, which may be lifted and tilted */
+.card:focus-visible {
   outline: none;
 }
-.td-face:focus-visible .td-card-body {
-  outline: 2px solid var(--ink);
+
+.card:focus-visible .card-body {
+  outline: 2px solid var(--color-text);
   outline-offset: 3px;
 }
 
-/* muted until hovered: a soft paper wash, lifted from the card under the pointer */
-.td-mute {
+.card-body {
   position: absolute;
   inset: 0;
-  background: rgba(8, 8, 9, 0.6);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 1.2s var(--ease);
+  display: block;
+  overflow: hidden;
+  border-radius: var(--card-radius);
+  background: var(--color-card-stock);
+  box-shadow: var(--shadow-card);
+  transform: translateY(0) rotateX(var(--rx)) rotateY(var(--ry)) scale(1);
+  transition: transform 0.55s var(--ease-out), box-shadow var(--dur-5) var(--ease);
 }
-.has-hover .td-face:not(.lifted) .td-mute {
-  opacity: 1;
+
+/* the hovered card lifts and tilts toward the pointer (the scale matches HOVER_SCALE in App.jsx) */
+.deck.is-settled .card.is-lifted .card-body {
+  transform: translateY(-9%) rotateX(var(--rx)) rotateY(var(--ry)) scale(1.06);
+  box-shadow: var(--shadow-card-lifted);
 }
-.td-face.lifted .td-mute {
-  transition-duration: 0.6s;
+
+.card-art {
+  position: absolute;
+  inset: 0;
+  display: block;
 }
-.td-face-art .tp-svg {
+
+.card-art .art-svg {
   transition: filter 1s var(--ease);
 }
-.has-hover .td-face:not(.lifted) .td-face-art .tp-svg {
+
+/* the layers over the art: a wash that mutes the other cards, two sheens and a glare */
+.card-mute,
+.card-sheen,
+.card-hover-sheen,
+.card-glare {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.card-mute,
+.card-glare {
+  inset: 0;
+}
+
+.card-mute {
+  background: var(--card-mute);
+  transition: opacity var(--dur-6) var(--ease);
+}
+
+.card.is-lifted .card-mute {
+  transition-duration: var(--dur-2);
+}
+
+.deck.has-hover .card:not(.is-lifted) .card-mute {
+  opacity: 1;
+}
+
+.deck.has-hover .card:not(.is-lifted) .card-art .art-svg {
   filter: grayscale(0.4) contrast(0.85);
 }
 
-/* the hovered card comes alive: its drawing moves, light follows the pointer, a sheen passes */
-.td-face .tp-spin,
-.td-face .tp-spin-slow,
-.td-face .tp-spin-rev,
-.td-face .tp-pulse,
-.td-face .tp-twinkle,
-.td-face .tp-flicker,
-.td-face .tp-shimmer,
-.td-face .tp-sway,
-.td-face .tp-swing,
-.td-face .tp-glow,
-.td-face .tp-mist,
-.td-face .tp-flow,
-.td-face .tp-glide {
-  animation-play-state: paused;
+/* a band of light sweeps across each card once it lands, and again on hover */
+.card-sheen,
+.card-hover-sheen {
+  --band: 10%;
+  inset: -20% -60%;
+  background: linear-gradient(105deg, transparent calc(50% - var(--band)), var(--sheen-color) 50%, transparent calc(50% + var(--band)));
+  mix-blend-mode: var(--light-blend);
 }
-.td-face.lifted .tp-spin,
-.td-face.lifted .tp-spin-slow,
-.td-face.lifted .tp-spin-rev,
-.td-face.lifted .tp-pulse,
-.td-face.lifted .tp-twinkle,
-.td-face.lifted .tp-flicker,
-.td-face.lifted .tp-shimmer,
-.td-face.lifted .tp-sway,
-.td-face.lifted .tp-swing,
-.td-face.lifted .tp-glow,
-.td-face.lifted .tp-mist,
-.td-face.lifted .tp-flow,
-.td-face.lifted .tp-glide {
-  animation-play-state: running;
+
+.card-hover-sheen {
+  --band: 8%;
 }
-.td-glare {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  mix-blend-mode: soft-light;
-  transition: opacity 0.6s var(--ease);
-  mix-blend-mode: screen;
-  background: radial-gradient(
-    circle at var(--gx, 50%) var(--gy, 30%),
-    rgba(255, 226, 160, 0.22),
-    rgba(255, 226, 160, 0) 50%
-  );
+
+.deck.is-settled .card-sheen {
+  animation: sweep 1.6s var(--ease) both;
 }
-.td-face.lifted .td-glare {
+
+.card.is-lifted .card-hover-sheen {
+  animation: sweep var(--dur-6) var(--ease) 0.05s both;
+}
+
+/* light that follows the pointer (App.jsx sets --gx and --gy) */
+.card-glare {
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 30%), var(--glare-color), transparent var(--glare-reach));
+  mix-blend-mode: var(--light-blend);
+  transition: opacity var(--dur-2) var(--ease);
+}
+
+.card.is-lifted .card-glare {
   opacity: 1;
 }
-.td-hover-sheen {
-  position: absolute;
-  inset: -20% -60%;
-  pointer-events: none;
-  opacity: 0;
-  mix-blend-mode: soft-light;
-  mix-blend-mode: screen;
-  background: linear-gradient(
-    105deg,
-    transparent 42%,
-    rgba(255, 232, 180, 0.28) 50%,
-    transparent 58%
-  );
-}
-.td-face.lifted .td-hover-sheen {
-  animation: tp-sweep 1.2s var(--ease) 0.05s both;
-}
-.td-sparks {
+
+/* little stars that rise around the hovered card */
+.card-sparks {
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
-.td-sparks svg {
+
+.card-sparks svg {
   position: absolute;
   width: calc(var(--c) * 0.12);
   height: calc(var(--c) * 0.12);
   margin: calc(var(--c) * -0.06);
   opacity: 0;
   transform: scale(0.3) rotate(-30deg);
-  transition: opacity 0.6s var(--ease), transform 0.8s var(--ease-out);
+  transition: opacity var(--dur-2) var(--ease), transform var(--dur-4) var(--ease-out);
 }
-.td-spread.hot .td-sparks svg {
+
+.card-spread.is-hot .card-sparks svg {
   opacity: 0.55;
   transform: translateY(calc(var(--c) * -0.16)) scale(1) rotate(0);
 }
-.td-spread.hot .td-sparks svg:nth-child(odd) {
-  animation: td-spark 2.4s ease-in-out 0.8s infinite;
+
+.card-spread.is-hot .card-sparks svg:nth-child(odd) {
+  animation: spark 2.4s ease-in-out 0.8s infinite;
 }
-@keyframes td-spark {
-  0%,
-  100% {
-    opacity: 0.55;
-  }
-  50% {
-    opacity: 0.15;
-  }
-}
-/* the small label under each card naming the page it opens, in the same voice as the hint under the deck */
-.td-card-label {
+
+/* the small label under each card naming the page it opens, in the same voice as the hint */
+.card-label {
   position: absolute;
   left: -30%;
   right: -30%;
   top: calc(100% + var(--c) * 0.07);
-  text-align: center;
-  pointer-events: none;
-  white-space: nowrap;
-  font-family: var(--text);
+  font-family: var(--font-text);
   font-style: italic;
   font-size: max(11px, calc(var(--c) * 0.13));
   line-height: 1.2;
   letter-spacing: 0.02em;
-  color: var(--soft);
+  text-align: center;
+  white-space: nowrap;
+  color: var(--color-text-soft);
+  pointer-events: none;
   opacity: 0;
   transform: translateY(-4px);
-  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease),
-    color 0.6s var(--ease);
+  transition: opacity var(--dur-3) var(--ease), transform var(--dur-3) var(--ease), color var(--dur-2) var(--ease);
 }
-.settled .td-card-label {
+
+.deck.is-settled .card-label {
   opacity: 1;
   transform: none;
 }
-.settled.has-hover .td-card-label {
+
+.deck.is-settled.has-hover .card-label {
   opacity: 0.45;
 }
-.settled .td-spread.hot .td-card-label {
+
+.deck.is-settled .card-spread.is-hot .card-label {
   opacity: 1;
-  color: var(--ink);
+  color: var(--color-text);
   transform: translateY(calc(var(--c) * 0.04));
 }
-.td-card-label.is-away {
-  opacity: 0 !important;
+
+/* the label of the card that has flown off to its page (kept last so it wins) */
+.deck.is-settled .card-spread .card-label.is-away {
+  opacity: 0;
   transition-duration: 0.2s;
 }
-.td-hint {
+
+/* "Tap the deck" / "Choose a card" under the box */
+.deck-hint {
   position: absolute;
   left: 0;
   right: 0;
   bottom: -34px;
   height: 1.5em;
   margin: 0;
-  text-align: center;
   font-style: italic;
-  font-size: 17px;
-  color: var(--soft);
+  font-size: var(--text-body);
+  text-align: center;
+  color: var(--color-text-soft);
 }
-.td-hint span {
+
+.deck-hint span {
   position: absolute;
   left: 0;
   right: 0;
   opacity: 0;
   transform: translateY(4px);
-  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+  transition: opacity var(--dur-4) var(--ease), transform var(--dur-4) var(--ease);
 }
-.td-hint span.on {
+
+.deck-hint span.is-on {
   opacity: 1;
   transform: none;
 }
 
-/* the card that flips and becomes a page */
-.td-overlay {
+
+/* 9. Engravings ===============================================================
+   .art-svg is any engraved drawing. The fx-* classes are the drawings' own motion: on the
+   cards they move only while the card is hovered; on the box, the sky and the page scenes
+   they always move. */
+
+.art-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* every line draws itself in as the cards come out of the box (cards.jsx marks the .ink-line) */
+.is-drawing .ink-line {
+  animation: draw 1.8s var(--ease) both;
+  animation-delay: calc(var(--card-delay, 0ms) + var(--d, 0ms));
+}
+
+.is-drawing .ink-line[fill^="url"] {
+  animation: draw 1.8s var(--ease) both, fill-in var(--dur-6) ease both;
+  animation-delay: calc(var(--card-delay, 0ms) + var(--d, 0ms)), calc(var(--card-delay, 0ms) + 1100ms);
+}
+
+.is-drawing [fill^="url"]:not(.ink-line) {
+  animation: fill-in var(--dur-6) ease both;
+  animation-delay: calc(var(--card-delay, 0ms) + 1000ms);
+}
+
+.is-drawing text {
+  animation: fade-in var(--dur-6) ease both;
+  animation-delay: calc(var(--card-delay, 0ms) + 900ms);
+}
+
+.fx-spin      { animation: spin 30s linear infinite; }
+.fx-spin-slow { animation: spin 70s linear infinite; }
+.fx-spin-rev  { animation: spin 90s linear infinite reverse; }
+.fx-pulse     { animation: fx-pulse 4.4s ease-in-out infinite; }
+.fx-swing     { animation: fx-swing 4.2s ease-in-out infinite; }  /* the Hermit's lantern swings */
+.fx-glow      { animation: fx-glow 3.4s ease-in-out infinite; }   /* ...and its light breathes */
+.fx-flicker   { animation: fx-flicker 3s ease-in-out infinite; }
+.fx-mist      { animation: fx-mist 5s linear infinite; }          /* mist drifts across the slopes */
+.fx-mist-rev  { animation-direction: reverse; animation-duration: 7s; }
+.fx-flow      { animation: fx-flow 4.5s linear infinite; }        /* light round the Magician's loop */
+.fx-glide     { animation: fx-glide 5s ease-in-out infinite; }    /* the Sun's birds glide */
+.fx-shimmer   { animation: fx-shimmer 3.2s linear infinite; }
+.fx-sway      { animation: fx-sway 6s ease-in-out infinite; }
+
+.fx-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fx-twinkle 3.6s ease-in-out infinite;
+}
+
+/* on the cards, only the hovered one moves */
+.card [class*="fx-"] {
+  animation-play-state: paused;
+}
+
+.card.is-lifted [class*="fx-"] {
+  animation-play-state: running;
+}
+
+@keyframes draw {
+  0%   { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+  99%  { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+  100% { stroke-dasharray: none; stroke-dashoffset: 0; }
+}
+@keyframes fill-in {
+  from { fill-opacity: 0; }
+  to   { fill-opacity: 1; }
+}
+@keyframes fx-pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.06); }
+}
+@keyframes fx-swing {
+  0%, 100% { transform: rotate(0); }
+  25%      { transform: rotate(5deg); }
+  75%      { transform: rotate(-5deg); }
+}
+@keyframes fx-glow {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%      { transform: scale(1.14); opacity: 0.65; }
+}
+@keyframes fx-flicker {
+  0%, 100% { opacity: 1; }
+  30%      { opacity: 0.75; }
+  55%      { opacity: 0.95; }
+  75%      { opacity: 0.8; }
+}
+@keyframes fx-mist {
+  to { transform: translateX(-40px); }
+}
+@keyframes fx-flow {
+  to { stroke-dashoffset: -100; }
+}
+@keyframes fx-glide {
+  0%, 100% { transform: translate(0, 0); }
+  50%      { transform: translate(7px, -4px); }
+}
+@keyframes fx-shimmer {
+  to { stroke-dashoffset: -14; }
+}
+@keyframes fx-sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50%      { transform: rotate(3deg); }
+}
+@keyframes fx-twinkle {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%      { transform: scale(0.6) rotate(20deg); opacity: 0.55; }
+}
+@keyframes spark {
+  0%, 100% { opacity: 0.55; }
+  50%      { opacity: 0.15; }
+}
+
+
+/* 10. Flight and page ========================================================= */
+
+.overlay {
   position: fixed;
   inset: 0;
-  z-index: 20;
-  background: rgba(5, 5, 6, 0.74);
-  backdrop-filter: blur(5px);
+  z-index: var(--z-overlay);
+  background: var(--overlay);
   -webkit-backdrop-filter: blur(5px);
-  animation: tp-fade 1s var(--ease) both;
+  backdrop-filter: blur(5px);
+  animation: fade-in 1s var(--ease) both;
 }
-.td-overlay.out {
-  animation: td-unfade 1.2s var(--ease) both;
+
+.overlay.is-out {
+  animation: fade-out var(--dur-6) var(--ease) both;
 }
-@keyframes td-unfade {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-  }
-}
-.td-flight:focus {
-  outline: none;
-}
-.td-flight {
+
+/* the flying card: its front is the card face, its back is the page; App.jsx animates the flip */
+.flight {
   position: fixed;
-  z-index: 21;
+  z-index: var(--z-flight);
   transform-style: preserve-3d;
   will-change: transform, width, height, left, top;
 }
-.td-flight-front,
-.td-flight-back {
+
+.flight:focus {
+  outline: none;
+}
+
+.flight-front,
+.flight-back {
   position: absolute;
   inset: 0;
-  border-radius: 6px;
   overflow: hidden;
-  backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.33), 0 30px 60px rgba(0, 0, 0, 0.48);
+  backface-visibility: hidden;
 }
-.td-flight-front {
-  background: transparent;
-  box-shadow: none;
+
+.flight-front {
+  border-radius: var(--radius-box);
 }
-.td-flight-back {
-  border-radius: 12px;
-}
-.td-flight-front .tp-svg {
-  height: 100%;
-}
-.td-flight-back {
-  transform: rotateY(180deg);
+
+.flight-back {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--paper);
-  background-image: repeating-linear-gradient(
-      0deg,
-      rgba(210, 214, 222, 0.04) 0,
-      rgba(210, 214, 222, 0.04) 1px,
-      transparent 1px,
-      transparent 4px
-    ),
-    radial-gradient(
-      ellipse at 50% 30%,
-      rgba(200, 205, 214, 0.06),
-      transparent 62%
-    );
+  border-radius: var(--radius-page);
+  box-shadow: var(--shadow-flight);
+  background-color: var(--color-paper);
+  background-image:
+    repeating-linear-gradient(0deg, var(--texture-line-page) 0 1px, transparent 1px 4px),
+    radial-gradient(ellipse at 50% 30%, var(--texture-glow-page), transparent var(--texture-glow-reach));
+  transform: rotateY(180deg);
 }
-.td-flight.is-open {
+
+/* once it lands, the page is a flat element again */
+.flight.is-open {
   transform: none;
   transform-style: flat;
   will-change: auto;
 }
-.td-flight.is-open .td-flight-back {
-  backface-visibility: visible;
-  -webkit-backface-visibility: visible;
-}
-.td-flight.is-open .td-flight-front {
+
+.flight.is-open .flight-front {
   display: none;
 }
-.td-flight.is-open .td-flight-back {
+
+.flight.is-open .flight-back {
+  -webkit-backface-visibility: visible;
+  backface-visibility: visible;
   transform: none;
 }
-.td-page {
+
+.page {
   position: relative;
   flex: none;
 }
-.td-page-frame {
+
+.page-frame {
   position: absolute;
-  inset: 12px;
-  border: 1px solid var(--rule);
-  outline: 1px solid rgba(200, 205, 212, 0.08);
-  outline-offset: -6px;
+  inset: var(--space-3);
   pointer-events: none;
 }
-/* the page on the back of each card: one quiet, centred column */
-.td-close {
+
+/* the page's engraved scene, faded behind the text column */
+.page-art {
+  --column-fade: linear-gradient(90deg, #000 0%, #000 20%, rgba(0, 0, 0, 0.28) 36%, rgba(0, 0, 0, 0.28) 64%, #000 80%, #000 100%);
   position: absolute;
-  top: 24px;
-  right: 24px;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask-image: var(--column-fade);
+  mask-image: var(--column-fade);
+  animation: fade-in var(--dur-6) var(--ease) both;
+}
+
+.page-art.is-leaving {
+  animation: fade-out var(--dur-6) var(--ease) both;
+}
+
+.backdrop {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: var(--backdrop-opacity);
+}
+
+.page-close {
+  position: absolute;
+  top: var(--space-5);
+  right: var(--space-5);
   z-index: 3;
   width: 44px;
   height: 44px;
-  border-radius: 50%;
   border: 0;
+  border-radius: 50%;
   background: none;
   cursor: pointer;
-  transition: transform 0.6s var(--ease);
+  transition: transform var(--dur-2) var(--ease);
 }
-.td-close:hover {
+
+.page-close:hover {
   transform: rotate(90deg);
 }
-.td-close span {
+
+.page-close span {
   position: absolute;
   left: 13px;
   top: 21px;
   width: 18px;
   height: 1.3px;
-  background: var(--ink);
-}
-.td-close span:first-child {
+  background: var(--color-text);
   transform: rotate(45deg);
 }
-.td-close span:last-child {
+
+.page-close span:last-child {
   transform: rotate(-45deg);
 }
-.td-page-scroll {
+
+.page-scroll {
   position: absolute;
   inset: 18px;
   z-index: 2;
@@ -1005,974 +1077,652 @@
   -webkit-overflow-scrolling: touch;
   touch-action: pan-y;
   scrollbar-width: thin;
-  scrollbar-color: var(--rule) transparent;
+  scrollbar-color: var(--color-rule) transparent;
 }
-.td-page-art {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  animation: td-art-in 1.2s var(--ease) both;
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    #000 0%,
-    #000 20%,
-    rgba(0, 0, 0, 0.28) 36%,
-    rgba(0, 0, 0, 0.28) 64%,
-    #000 80%,
-    #000 100%
-  );
-  mask-image: linear-gradient(
-    90deg,
-    #000 0%,
-    #000 20%,
-    rgba(0, 0, 0, 0.28) 36%,
-    rgba(0, 0, 0, 0.28) 64%,
-    #000 80%,
-    #000 100%
-  );
-}
-.td-backdrop {
-  display: block;
-  width: 100%;
-  height: 100%;
-  opacity: 0.26;
-}
-/* switching cards crossfades the scenes: the old one fades out under the new one */
-@keyframes td-art-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-@keyframes td-art-out {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-  }
-}
-.td-page-art.is-leaving {
-  animation: td-art-out 1.2s var(--ease) both;
-}
-/* one rhythm for every page: page edge, eyebrow, title, content, entries, navigation */
-.td-page-inner {
-  --gap: 40px;
+
+/* One rhythm for every page: page edge, eyebrow, title, content, entries, navigation.
+   Switching pages fades the text out (.is-out) and the next page's in (.is-in); the short
+   durations here line up with SWAP_MS in App.jsx. */
+.page-content {
+  --gap: var(--space-7);
   max-width: 640px;
   margin: 0 auto;
-  padding: clamp(64px, 11vh, 112px) clamp(20px, 4vw, 36px)
-    clamp(56px, 9vh, 88px);
+  padding: clamp(64px, 11vh, 112px) clamp(20px, 4vw, 36px) clamp(56px, 9vh, 88px);
   text-align: center;
   opacity: 0;
   transition: opacity 0.25s var(--ease), transform 0.36s var(--ease);
 }
-.is-open .td-page-inner {
+
+.flight.is-open .page-content {
   opacity: 1;
-  transition: opacity 0.8s var(--ease-out) 0.12s, transform 0.36s var(--ease);
+  transition: opacity var(--dur-4) var(--ease-out) 0.12s, transform 0.36s var(--ease);
 }
-.is-open .td-page-inner.out {
+
+.flight.is-open .page-content.is-out {
   opacity: 0;
   transform: translateY(6px);
   transition: opacity 0.32s var(--ease), transform 0.32s var(--ease);
 }
-.is-open .td-page-inner > * {
-  animation: tp-in 0.9s var(--ease-out) both;
+
+.flight.is-open .page-content > * {
+  animation: rise-in var(--dur-5) var(--ease-out) both;
 }
-.is-open .td-page-inner > *:nth-child(1) {
-  animation-delay: 0.25s;
-}
-.is-open .td-page-inner > *:nth-child(2) {
-  animation-delay: 0.3s;
-}
-.is-open .td-page-inner > *:nth-child(3) {
-  animation-delay: 0.42s;
-}
-.is-open .td-page-inner > *:nth-child(4) {
-  animation-delay: 0.52s;
-}
-.is-open .td-page-inner > *:nth-child(n + 5) {
-  animation-delay: 0.62s;
-}
-.td-page h2 {
-  margin: 14px 0 0;
-  font-size: clamp(46px, 6vw, 76px);
-  color: var(--ink);
-}
-.tp-lead {
-  margin: var(--gap) auto 0;
+
+.flight.is-open .page-content > :nth-child(1)   { animation-delay: 0.25s; }
+.flight.is-open .page-content > :nth-child(2)   { animation-delay: 0.3s; }
+.flight.is-open .page-content > :nth-child(3)   { animation-delay: 0.42s; }
+.flight.is-open .page-content > :nth-child(4)   { animation-delay: 0.52s; }
+.flight.is-open .page-content > :nth-child(n+5) { animation-delay: 0.62s; }
+
+.page-lead {
   max-width: 34rem;
-  font-size: 19px;
-  line-height: 1.65;
-  color: var(--muted);
+  margin: var(--gap) auto 0;
+  font-size: var(--text-lead);
+  line-height: var(--leading-body);
+  color: var(--color-text-body);
 }
-.tp-root[data-theme="light"] .tp-lead {
-  color: var(--body);
-}
-.tp-lead + .tp-list {
-  margin-top: calc(var(--gap) * 0.8);
-}
-.tp-list {
-  list-style: none;
+
+.entries {
   margin: var(--gap) 0 0;
   padding: 0;
+  list-style: none;
   text-align: left;
-  border-top: 1px solid var(--rule);
+  border-top: var(--rule-width) solid var(--color-rule);
 }
-.tp-entry {
-  padding: 24px 0;
-  border-bottom: 1px solid var(--rule);
+
+.page-lead + .entries {
+  margin-top: calc(var(--gap) * 0.8);
 }
-.tp-entry-head {
+
+.entry {
+  padding: var(--space-5) 0;
+  border-bottom: var(--rule-width) solid var(--color-rule);
+}
+
+.entry-head {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
-  gap: 4px 24px;
+  gap: var(--space-1) var(--space-5);
 }
-.tp-entry h3 {
+
+.entry-title {
   margin: 0;
-  font-family: var(--display);
+  font-family: var(--font-display);
   font-weight: 500;
-  font-size: 25px;
+  font-size: var(--text-entry-title);
   line-height: 1.25;
-  color: var(--ink);
+  color: var(--color-text);
 }
-.tp-entry-meta {
-  font-size: 12px;
-  letter-spacing: 0.18em;
+
+.entry-meta {
+  font-size: var(--text-meta);
+  letter-spacing: var(--tracking-meta);
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--color-text-muted);
 }
-.tp-entry-sub {
-  margin: 4px 0 0 !important;
-  font-style: italic;
-  font-size: 16px !important;
-  color: var(--sub);
-}
-.tp-entry p {
-  margin: 10px 0 0;
-  font-size: 17px;
-  line-height: 1.65;
-  color: var(--body);
+
+.entry-sub,
+.entry-text {
   max-width: 60ch;
+  line-height: var(--leading-body);
+  color: var(--color-text-body);
 }
-.tp-root:not([data-theme="light"]) .tp-entry p {
-  color: var(--muted);
+
+.entry-sub {
+  margin: var(--space-1) 0 0;
+  font-style: italic;
+  font-size: var(--text-sub);
 }
-.tp-entry a {
-  color: var(--body);
-  text-decoration: none;
-  background: linear-gradient(currentColor, currentColor) left bottom/0 1px
-    no-repeat;
+
+.entry-text {
+  margin: 10px 0 0;
+  font-size: var(--text-body);
+}
+
+.entry-text a {
   padding-bottom: 2px;
-  transition: background-size 0.6s var(--ease);
+  color: inherit;
+  text-decoration: none;
 }
-.tp-root[data-theme="dark"] .tp-list a {
-  color: var(--muted);
+
+/* links and the page navigation share one underline that draws in on hover */
+.entry-text a,
+.page-nav button {
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+  transition: background-size var(--dur-2) var(--ease), color var(--dur-2) var(--ease);
 }
-.tp-entry a:hover {
+
+.entry-text a:hover,
+.page-nav button:hover {
   background-size: 100% 1px;
 }
-.td-page-nav {
+
+/* the other cards, at the end of each page */
+.page-nav {
   display: flex;
   flex-wrap: wrap;
-  justify-content: end;
-  align-items: center;
-  gap: 12px 24px;
+  justify-content: flex-end;
+  gap: var(--space-1) 18px;
   margin-top: calc(var(--gap) * 1.2);
-  text-align: left;
 }
-.td-others {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 18px;
-}
-.td-page-nav > button,
-.td-others button {
+
+.page-nav button {
   min-height: 44px;
-  padding: 0 4px;
+  padding: 0 var(--space-1);
   border: 0;
-  background: linear-gradient(var(--ink), var(--ink)) left bottom/0 1px
-    no-repeat;
+  border-bottom: var(--rule-width) solid var(--color-rule);
+  font-family: var(--font-display);
+  font-size: var(--text-nav);
+  color: var(--color-text-muted);
   cursor: pointer;
-  font-family: var(--display);
-  font-size: 18px;
-  color: var(--muted);
-  border-bottom: 1px solid var(--rule);
-  transition: background-size 0.6s var(--ease), color 0.6s var(--ease);
-}
-.td-page-nav > button:hover,
-.td-others button:hover {
-  background-size: 100% 1px;
-  color: var(--ink);
-}
-.tp-root button:focus-visible,
-.tp-root a:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
-  border-radius: 2px;
-}
-.td-box:focus-visible {
-  outline-offset: 6px;
 }
 
-@media (max-width: 760px) {
-  .td-page-inner {
-    --gap: 32px;
-    padding: 72px 6px 40px;
-  }
-  /* the page navigation on phones: the other cards as an even grid of tap targets, Close below */
-  .td-page-nav {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
-  }
-  .td-others {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-  .td-page-nav > button,
-  .td-others button {
-    min-height: 48px;
-    padding: 0 8px;
-    border: 1px solid var(--rule);
-    border-radius: 3px;
-    background: none;
-    text-align: center;
-    font-size: 17px;
-    transition: border-color 0.5s var(--ease), color 0.5s var(--ease),
-      background-color 0.5s var(--ease);
-  }
-  .td-page-nav > button:hover,
-  .td-others button:hover,
-  .td-page-nav > button:active,
-  .td-others button:active {
-    border-color: var(--ink);
-    color: var(--ink);
-    background: none;
-  }
-  .td-page-nav > button {
-    order: 2;
-    font-family: var(--text);
-    font-size: 12px;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-  }
-  .td-page-art {
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-  .td-backdrop {
-    opacity: 0.15;
-  }
-  .tp-entry h3 {
-    font-size: 22px;
-  }
-  .td-close {
-    top: 16px;
-    right: 16px;
-  }
-  .tp-frame {
-    padding: 16px 12px 20px;
-  }
-  .tp-head {
-    margin-top: 8px;
-  }
-  .td-sky-wheel {
-    top: 56%;
-    width: min(94vw, 84vh);
-    height: min(94vw, 84vh);
-  }
-  .tp-eyebrow {
-    font-size: 11px;
-    letter-spacing: 0.2em;
-  }
+.page-nav button:hover {
+  color: var(--color-text);
 }
 
-@media (pointer: fine) {
-  html.tl-light,
-  html.tl-light * {
-    cursor: none !important;
-  }
-}
-.tl {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.6s var(--ease);
-}
-.tl.on {
-  opacity: 1;
-}
-.tl-halo,
-.tl-core {
-  position: absolute;
-  left: 0;
-  top: 0;
-  will-change: transform;
-}
-.tl-halo i,
-.tl-core i {
-  position: absolute;
-  display: block;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  transition: width 0.5s var(--ease-out), height 0.5s var(--ease-out),
-    opacity 0.5s var(--ease), background 0.5s var(--ease);
-}
-.tl-halo i {
-  width: 140px;
-  height: 140px;
-  mix-blend-mode: screen;
-  opacity: 0.85;
-  background: radial-gradient(
-    circle,
-    rgba(236, 206, 138, 0.2) 0%,
-    rgba(214, 218, 226, 0.08) 32%,
-    rgba(214, 218, 226, 0) 68%
-  );
-}
-.tl-core i {
-  width: 5px;
-  height: 5px;
-  background: radial-gradient(
-    circle,
-    #f1e2ba 0%,
-    #e2c98e 40%,
-    rgba(200, 165, 90, 0.5) 64%,
-    rgba(200, 165, 90, 0) 100%
-  );
-  box-shadow: 0 0 5px 1px rgba(236, 206, 138, 0.35);
-}
-.tl-core.tl-pulse i {
-  animation: tl-pulse 0.5s var(--ease-out);
-}
-@keyframes tl-pulse {
-  0% {
-    transform: translate(-50%, -50%) scale(1);
-  }
-  35% {
-    transform: translate(-50%, -50%) scale(0.6);
-  }
-  100% {
-    transform: translate(-50%, -50%) scale(1);
-  }
-}
-@media (pointer: coarse), (hover: none) {
-  .tl {
-    display: none;
-  }
-}
-@media (forced-colors: active) {
-  .td-theme {
-    border: 1px solid ButtonText;
-  }
-  .tl {
-    display: none;
-  }
-  html.tl-light,
-  html.tl-light * {
-    cursor: auto !important;
-  }
-}
 
-/* ---------- light theme: paper and ink ---------- */
-.tp-root[data-theme="light"] {
-  color-scheme: light;
-  --paper: #eee7d7;
-  --card: #f7f2e7;
-  --ink: #2a2621;
-  --muted: #6a6257;
-  --rule: rgba(42, 38, 33, 0.22);
-  --rust: #7a4b3a;
-  --gold: #7a4b3a;
-  --body: #00000090; /* black at about 56%, a soft black on the cream paper */
-  --sub: #6e5a43;
-  --soft: #5f584e;
-  background-image: repeating-linear-gradient(
-      0deg,
-      rgba(42, 38, 33, 0.055) 0,
-      rgba(42, 38, 33, 0.055) 1px,
-      transparent 1px,
-      transparent 4px
-    ),
-    radial-gradient(
-      ellipse at 50% 40%,
-      rgba(255, 252, 244, 0.75),
-      transparent 65%
-    ),
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.16 0 0 0 0 0.15 0 0 0 0 0.13 0 0 0 .07 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
-}
-[data-theme="light"] .tp-frame,
-[data-theme="light"] .td-page-frame {
-  outline-color: rgba(42, 38, 33, 0.08);
-}
-[data-theme="light"] .td-backdrop {
-  opacity: 0.24;
-}
-[data-theme="light"] .tp-sheen {
-  background: linear-gradient(
-    105deg,
-    transparent 40%,
-    rgba(255, 250, 235, 0.85) 50%,
-    transparent 60%
-  );
-  mix-blend-mode: soft-light;
-}
-[data-theme="light"] .td-floor {
-  background: radial-gradient(
-    ellipse at 50% 50%,
-    rgba(42, 38, 33, 0.3),
-    rgba(42, 38, 33, 0) 70%
-  );
-}
-[data-theme="light"] .td-lid {
-  background: linear-gradient(
-    90deg,
-    #1e1b18,
-    #332e28 40%,
-    #2a2621 62%,
-    #171512
-  );
-  border-bottom-color: #efe6d2;
-}
-[data-theme="light"] .td-lid span,
-[data-theme="light"] .td-lid i {
-  background: #efe6d2;
-}
-[data-theme="light"] .td-box {
-  filter: drop-shadow(0 6px 10px rgba(42, 38, 33, 0.25));
-}
-[data-theme="light"] .td-peek {
-  filter: drop-shadow(0 2px 3px rgba(42, 38, 33, 0.25));
-}
-[data-theme="light"] .td-card-body {
-  background: #f7f2e7;
-  box-shadow: 0 8px 16px rgba(42, 38, 33, 0.14), 0 1px 2px rgba(42, 38, 33, 0.2);
-}
-[data-theme="light"] .settled .td-face.lifted .td-card-body {
-  box-shadow: 0 30px 40px rgba(42, 38, 33, 0.22),
-    0 3px 6px rgba(42, 38, 33, 0.18);
-}
-[data-theme="light"] .td-mute {
-  background: rgba(238, 231, 215, 0.62);
-}
-[data-theme="light"] .td-glare {
-  mix-blend-mode: soft-light;
-  background: radial-gradient(
-    circle at var(--gx, 50%) var(--gy, 30%),
-    rgba(255, 255, 255, 0.95),
-    rgba(255, 255, 255, 0) 48%
-  );
-}
-[data-theme="light"] .td-hover-sheen {
-  mix-blend-mode: soft-light;
-  background: linear-gradient(
-    105deg,
-    transparent 42%,
-    rgba(255, 248, 230, 0.9) 50%,
-    transparent 58%
-  );
-}
-[data-theme="light"] .td-overlay {
-  background: rgba(238, 231, 215, 0.7);
-}
-[data-theme="light"] .td-flight-front,
-[data-theme="light"] .td-flight-back {
-  box-shadow: 0 2px 4px rgba(42, 38, 33, 0.15),
-    0 30px 60px rgba(42, 38, 33, 0.22);
-}
-[data-theme="light"] .td-flight-front {
-  box-shadow: none;
-}
-[data-theme="light"] .td-flight-back {
-  background-image: repeating-linear-gradient(
-      0deg,
-      rgba(42, 38, 33, 0.05) 0,
-      rgba(42, 38, 33, 0.05) 1px,
-      transparent 1px,
-      transparent 4px
-    ),
-    radial-gradient(
-      ellipse at 50% 30%,
-      rgba(255, 252, 244, 0.8),
-      transparent 65%
-    );
-}
-[data-theme="light"] .tl-halo i {
-  mix-blend-mode: multiply;
-  opacity: 0.9;
-  background: radial-gradient(
-    circle,
-    rgba(122, 75, 58, 0.16) 0%,
-    rgba(42, 38, 33, 0.06) 34%,
-    rgba(42, 38, 33, 0) 68%
-  );
-}
-/* over the dark deck box the light-mode cursor crossfades to a warm glow, like the dark-mode one */
-.tl .tl-halo i.lit,
-.tl .tl-core i.lit {
-  opacity: 0;
-}
-[data-theme="light"] .tl.on-dark .tl-halo i:not(.lit),
-[data-theme="light"] .tl.on-dark .tl-core i:not(.lit) {
-  opacity: 0;
-}
-[data-theme="light"] .tl.on-dark .tl-halo i.lit {
-  opacity: 0.9;
-}
-[data-theme="light"] .tl.on-dark .tl-core i.lit {
-  opacity: 1;
-}
-[data-theme="light"] .tl-halo i.lit {
-  mix-blend-mode: screen;
-  background: radial-gradient(
-    circle,
-    color-mix(in srgb, var(--paper) 28%, transparent) 0%,
-    color-mix(in srgb, var(--paper) 10%, transparent) 32%,
-    transparent 68%
-  );
-}
-[data-theme="light"] .tl-core i.lit {
-  background: radial-gradient(
-    circle,
-    var(--paper) 0%,
-    var(--paper) 40%,
-    color-mix(in srgb, var(--paper) 55%, transparent) 64%,
-    transparent 100%
-  );
-  box-shadow: 0 0 6px 2px color-mix(in srgb, var(--paper) 45%, transparent);
-}
-[data-theme="light"] .tl-core i:not(.lit) {
-  background: radial-gradient(
-    circle,
-    #2a2621 0%,
-    #2a2621 40%,
-    rgba(122, 75, 58, 0.5) 64%,
-    rgba(122, 75, 58, 0) 100%
-  );
-  box-shadow: 0 0 5px 1px rgba(122, 75, 58, 0.25);
-}
+/* 11. Theme toggle ============================================================
+   Going to night, the sun's rays fold away, a shadow slides across it to carve the
+   crescent, and two small stars come out. */
 
-/* ---------- the sun and moon on the bottom edge of the frame ---------- */
-.td-theme {
+.theme-toggle {
+  --size: 38px;
   position: absolute;
   left: 50%;
-  bottom: -19px;
-  z-index: 6;
-  width: 38px;
-  height: 38px;
-  margin-left: -19px;
+  bottom: calc(var(--size) / -2);
+  z-index: var(--z-toggle);
+  width: var(--size);
+  height: var(--size);
+  margin-left: calc(var(--size) / -2);
   padding: 0;
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: var(--gold);
+  color: var(--color-accent);
   cursor: pointer;
-  transition: color 0.6s var(--ease), transform 0.9s var(--ease);
+  transition: color var(--dur-2) var(--ease), transform var(--dur-5) var(--ease);
 }
-.td-theme:hover {
-  color: var(--ink);
+
+.theme-toggle:hover {
+  color: var(--color-text);
   transform: translateY(-2px);
 }
-.td-theme svg {
+
+.theme-toggle svg {
   display: block;
   width: 26px;
   height: 26px;
   margin: auto;
   overflow: visible;
 }
-.td-orb {
+
+.theme-toggle-orb {
   fill: currentColor;
   transform-box: fill-box;
   transform-origin: center;
-  transition: transform 0.8s var(--ease);
+  transition: transform var(--dur-4) var(--ease);
 }
-.td-shade {
+
+.theme-toggle-shade {
   transform: translate(14px, -14px);
-  transition: transform 0.8s var(--ease);
+  transition: transform var(--dur-4) var(--ease);
 }
-.td-rays line {
+
+.theme-toggle-rays,
+.theme-toggle-stars {
+  transform-origin: 20px 20px;
+  transition: transform var(--dur-4) var(--ease), opacity var(--dur-1) var(--ease);
+}
+
+.theme-toggle-rays line {
   stroke: currentColor;
   stroke-width: 1.6;
   stroke-linecap: round;
 }
-.td-rays {
-  transform-origin: 20px 20px;
-  transition: transform 0.8s var(--ease), opacity 0.5s var(--ease);
-}
-.td-theme.is-sun:hover .td-rays {
-  transform: rotate(45deg);
-}
-.td-moon-stars polygon {
+
+.theme-toggle-stars {
   fill: currentColor;
-}
-.td-moon-stars {
   opacity: 0;
   transform: scale(0.4);
-  transform-origin: 20px 20px;
-  transition: opacity 0.5s var(--ease), transform 0.8s var(--ease);
 }
-.td-theme.is-moon .td-orb {
+
+.theme-toggle.is-sun:hover .theme-toggle-rays {
+  transform: rotate(45deg);
+}
+
+.theme-toggle.is-moon .theme-toggle-orb {
   transform: scale(1.3);
 }
-.td-theme.is-moon .td-shade {
+
+.theme-toggle.is-moon:hover .theme-toggle-orb {
+  transform: scale(1.3) rotate(-14deg);
+}
+
+.theme-toggle.is-moon .theme-toggle-shade {
   transform: translate(0, 0);
 }
-.td-theme.is-moon .td-rays {
+
+.theme-toggle.is-moon .theme-toggle-rays {
   opacity: 0;
   transform: rotate(-90deg) scale(0.4);
 }
-.td-theme.is-moon .td-moon-stars {
+
+.theme-toggle.is-moon .theme-toggle-stars {
   opacity: 1;
   transform: none;
   transition-delay: 0.25s;
 }
-.td-theme.is-moon:hover .td-orb {
-  transform: scale(1.3) rotate(-14deg);
-}
-@media (max-height: 600px) {
-  .td-theme {
-    width: 34px;
-    height: 34px;
-    margin-left: -17px;
-    bottom: -17px;
-  }
+
+
+/* 12. Cursor light ============================================================
+   The halo and the core each hold two layers: the usual light, and an .is-lit glow that can
+   take over above the dark deck box (see --cursor-swap-on-dark in the themes). */
+
+.cursor {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-cursor);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-2) var(--ease);
 }
 
-/* Day opens out from the button; night closes in over the old day. */
+.cursor.is-on {
+  opacity: 1;
+}
+
+.cursor-halo,
+.cursor-core {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+
+.cursor-halo i,
+.cursor-core i {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width var(--dur-1) var(--ease-out), height var(--dur-1) var(--ease-out),
+    opacity var(--dur-1) var(--ease), background var(--dur-1) var(--ease);
+}
+
+.cursor-halo i {
+  width: 140px;
+  height: 140px;
+  background: var(--cursor-halo);
+  mix-blend-mode: var(--cursor-halo-blend);
+  opacity: var(--cursor-halo-opacity);
+}
+
+.cursor-core i {
+  width: 5px;
+  height: 5px;
+  background: var(--cursor-core);
+  box-shadow: var(--cursor-core-glow);
+}
+
+.cursor-halo i.is-lit {
+  background: var(--cursor-lit-halo);
+  mix-blend-mode: screen;
+}
+
+.cursor-core i.is-lit {
+  background: var(--cursor-lit-core);
+  box-shadow: var(--cursor-lit-glow);
+}
+
+.cursor i.is-lit {
+  opacity: 0;
+}
+
+.cursor.is-over-dark .cursor-halo i:not(.is-lit) {
+  opacity: calc(var(--cursor-halo-opacity) * (1 - var(--cursor-swap-on-dark)));
+}
+
+.cursor.is-over-dark .cursor-core i:not(.is-lit) {
+  opacity: calc(1 - var(--cursor-swap-on-dark));
+}
+
+.cursor.is-over-dark .cursor-halo i.is-lit {
+  opacity: calc(0.9 * var(--cursor-swap-on-dark));
+}
+
+.cursor.is-over-dark .cursor-core i.is-lit {
+  opacity: var(--cursor-swap-on-dark);
+}
+
+/* a quick squeeze on click */
+.cursor-core.is-pulsing i {
+  animation: cursor-pulse var(--dur-1) var(--ease-out);
+}
+
+@keyframes cursor-pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  35%      { transform: translate(-50%, -50%) scale(0.6); }
+}
+
+
+/* 13. Page backdrops ==========================================================
+   The slow motion in each page's scene (PageBackdrops.jsx). */
+
+.scene-turn      { animation: spin 70s linear infinite; }
+.scene-turn-slow { animation: spin 120s linear infinite; }
+.scene-turn-rev  { animation: spin 95s linear infinite reverse; }
+.scene-breathe   { animation: scene-breathe 12s ease-in-out infinite; }
+.scene-sweep     { animation: scene-sweep 20s ease-in-out infinite; }
+.scene-rise      { animation: scene-rise 8.8s linear infinite; }
+.scene-stream    { animation: scene-stream 2.4s linear infinite; }
+.scene-bob       { animation: scene-bob 9s ease-in-out infinite; }
+.scene-ripple    { animation: scene-ripple 7.2s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; }
+.scene-drift     { animation: scene-drift 80s linear infinite; }
+.scene-flow      { animation: scene-flow 22s linear infinite; }
+.scene-shoot     { animation: scene-shoot 14s cubic-bezier(0.4, 0, 0.6, 1) infinite; opacity: 0; }
+.scene-rays      { animation: scene-rays 18s ease-in-out infinite; }
+.scene-heat      { animation: scene-heat 7.8s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; }
+.scene-sway      { animation: scene-sway 8s ease-in-out infinite; }
+.scene-fall      { animation: scene-fall 10s linear infinite; }
+
+/* these two scale about their own centre */
+.scene-pulse,
+.scene-flap {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.scene-pulse { animation: scene-pulse 7.2s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; }
+.scene-flap  { animation: scene-flap 1.6s ease-in-out infinite; }
+
+@keyframes scene-pulse {
+  0%   { transform: scale(1); opacity: 0; }
+  12%  { opacity: 0.85; }
+  100% { transform: scale(6.5); opacity: 0; }
+}
+@keyframes scene-breathe {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%      { transform: scale(1.035); opacity: 0.7; }
+}
+@keyframes scene-sweep {
+  0%, 100% { transform: rotate(0); }
+  50%      { transform: rotate(9deg); }
+}
+@keyframes scene-rise {
+  0%   { transform: translateY(0); opacity: 0; }
+  12%  { opacity: 1; }
+  85%  { opacity: 0.9; }
+  100% { transform: translateY(-820px); opacity: 0; }
+}
+@keyframes scene-stream {
+  to { stroke-dashoffset: -24; }
+}
+@keyframes scene-flap {
+  0%, 100% { transform: scaleY(1); }
+  50%      { transform: scaleY(-0.55); }
+}
+@keyframes scene-bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+@keyframes scene-ripple {
+  0%   { transform: scale(0.4); opacity: 0; }
+  15%  { opacity: 0.85; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+@keyframes scene-drift {
+  to { transform: translateX(-1600px); }
+}
+@keyframes scene-flow {
+  to { stroke-dashoffset: -1000; }
+}
+@keyframes scene-shoot {
+  0%       { opacity: 0; transform: translateX(-220px); }
+  2%       { opacity: 1; }
+  9%, 100% { opacity: 0; transform: translateX(340px); }
+}
+@keyframes scene-rays {
+  0%, 100% { transform: rotate(0); }
+  25%      { transform: rotate(-1.6deg); }
+  75%      { transform: rotate(1.6deg); }
+}
+@keyframes scene-heat {
+  0%   { transform: scale(1); opacity: 0; }
+  10%  { opacity: 0.8; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+@keyframes scene-sway {
+  0%, 100% { transform: rotate(0); }
+  25%      { transform: rotate(-3deg); }
+  75%      { transform: rotate(3deg); }
+}
+@keyframes scene-fall {
+  0%       { transform: translateY(-30px); opacity: 0; }
+  15%, 80% { opacity: 1; }
+  100%     { transform: translateY(170px); opacity: 0; }
+}
+
+
+/* 14. View transitions ========================================================
+   themeTransition.js sets data-theme-motion on <html>, along with --vx and --vy (the
+   toggle's centre) and --vr (a radius that covers the window). */
+
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
 }
+
 /* to day: the new view grows out of the button, on top of the old night */
 html[data-theme-motion="open"]::view-transition-new(root) {
-  animation: td-theme-open 1s cubic-bezier(0.65, 0, 0.35, 1) both;
+  animation: theme-open 1s var(--ease) both;
 }
-/* to night: the night comes in from the edges with a round hole over the day, and the hole closes
-   into the button, so the day looks like it shrinks back into the sun */
-@property --td-hole {
+
+/* to night: the night comes in from the edges with a round hole over the day, and the hole
+   closes into the button, so the day looks like it shrinks back into the sun */
+@property --theme-hole {
   syntax: "<length>";
   inherits: false;
   initial-value: 0px;
 }
+
 html[data-theme-motion="close"]::view-transition-new(root) {
-  -webkit-mask-image: radial-gradient(
-    circle at var(--vx, 50%) var(--vy, 100%),
-    transparent var(--td-hole),
-    #000 calc(var(--td-hole) + 1px)
-  );
-  mask-image: radial-gradient(
-    circle at var(--vx, 50%) var(--vy, 100%),
-    transparent var(--td-hole),
-    #000 calc(var(--td-hole) + 1px)
-  );
-  animation: td-theme-close 1s cubic-bezier(0.65, 0, 0.35, 1) both;
+  -webkit-mask-image: radial-gradient(circle at var(--vx, 50%) var(--vy, 100%), transparent var(--theme-hole), #000 calc(var(--theme-hole) + 1px));
+  mask-image: radial-gradient(circle at var(--vx, 50%) var(--vy, 100%), transparent var(--theme-hole), #000 calc(var(--theme-hole) + 1px));
+  animation: theme-close 1s var(--ease) both;
 }
-@keyframes td-theme-open {
-  from {
-    clip-path: circle(0 at var(--vx, 50%) var(--vy, 100%));
-  }
-  to {
-    clip-path: circle(var(--vr, 150vmax) at var(--vx, 50%) var(--vy, 100%));
-  }
+
+@keyframes theme-open {
+  from { clip-path: circle(0 at var(--vx, 50%) var(--vy, 100%)); }
+  to   { clip-path: circle(var(--vr, 150vmax) at var(--vx, 50%) var(--vy, 100%)); }
 }
-@keyframes td-theme-close {
-  from {
-    --td-hole: var(--vr, 150vmax);
+@keyframes theme-close {
+  from { --theme-hole: var(--vr, 150vmax); }
+  to   { --theme-hole: 0px; }
+}
+
+
+/* 15. Shared keyframes ======================================================== */
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes fade-out {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(8px); filter: blur(3px); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+@keyframes letter-in {
+  from { opacity: 0; transform: translateY(0.35em); filter: blur(4px); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+@keyframes sweep {
+  from { opacity: 1; transform: translateX(-45%); }
+  to   { opacity: 0; transform: translateX(45%); }
+}
+
+
+/* 16. Responsive ============================================================== */
+
+/* ---- narrow screens: phones ---- */
+@media (max-width: 760px) {
+  :root {
+    --text-eyebrow: 11px;
+    --tracking-eyebrow: 0.2em;
+    --text-entry-title: 22px;
   }
-  to {
-    --td-hole: 0px;
+
+  /* quieter scenes on small screens (the light theme keeps its own value) */
+  .app {
+    --backdrop-opacity: 0.15;
+  }
+
+  .frame {
+    padding: var(--space-4) var(--space-3) 20px;
+  }
+
+  .masthead {
+    margin-top: var(--space-2);
+  }
+
+  .heavens-wheel {
+    top: 56%;
+    width: min(94vw, 84vh);
+    height: min(94vw, 84vh);
+  }
+
+  .page-close {
+    top: var(--space-4);
+    right: var(--space-4);
+  }
+
+  .page-art {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .page-content {
+    --gap: var(--space-6);
+    padding: 72px 6px var(--space-7);
+  }
+
+  /* the other cards become an even grid of tap targets */
+  .page-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .page-nav button {
+    min-height: 48px;
+    padding: 0 var(--space-2);
+    border: var(--rule-width) solid var(--color-rule);
+    border-radius: var(--radius-button);
+    background: none;
+    font-size: var(--text-body);
+    text-align: center;
+    transition: border-color var(--dur-1) var(--ease), color var(--dur-1) var(--ease);
+  }
+
+  .page-nav button:hover,
+  .page-nav button:active {
+    border-color: var(--color-text);
+    color: var(--color-text);
   }
 }
 
-/* the backdrops' own slow motion */
-.bd-turn,
-.bd-turn-slow,
-.bd-turn-rev,
-.bd-rays,
-.bd-heat,
-.bd-sway {
-  transform-box: view-box;
-}
-.bd-turn {
-  animation: tp-spin 70s linear infinite;
-}
-.bd-turn-slow {
-  animation: tp-spin 120s linear infinite;
-}
-.bd-turn-rev {
-  animation: tp-spin 95s linear infinite reverse;
-}
-.bd-pulse {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: bd-pulse 7.2s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
-}
-@keyframes bd-pulse {
-  0% {
-    transform: scale(1);
-    opacity: 0;
-  }
-  12% {
-    opacity: 0.85;
-  }
-  100% {
-    transform: scale(6.5);
-    opacity: 0;
-  }
-}
-.bd-breathe {
-  transform-box: view-box;
-  animation: bd-breathe 12s ease-in-out infinite;
-}
-@keyframes bd-breathe {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  50% {
-    transform: scale(1.035);
-    opacity: 0.7;
-  }
-}
-.bd-sweep {
-  transform-box: view-box;
-  animation: bd-sweep 20s ease-in-out infinite;
-}
-@keyframes bd-sweep {
-  0%,
-  100% {
-    transform: rotate(0);
-  }
-  50% {
-    transform: rotate(9deg);
-  }
-}
-.bd-rise {
-  animation: bd-rise 8.8s linear infinite;
-}
-@keyframes bd-rise {
-  0% {
-    transform: translateY(0);
-    opacity: 0;
-  }
-  12% {
-    opacity: 1;
-  }
-  85% {
-    opacity: 0.9;
-  }
-  100% {
-    transform: translateY(-820px);
-    opacity: 0;
-  }
-}
-.bd-stream {
-  animation: bd-stream 2.4s linear infinite;
-}
-@keyframes bd-stream {
-  to {
-    stroke-dashoffset: -24;
-  }
-}
-.bd-flap {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: bd-flap 1.6s ease-in-out infinite;
-}
-@keyframes bd-flap {
-  0%,
-  100% {
-    transform: scaleY(1);
-  }
-  50% {
-    transform: scaleY(-0.55);
-  }
-}
-.bd-bob {
-  animation: bd-bob 9s ease-in-out infinite;
-}
-@keyframes bd-bob {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-.bd-ripple {
-  transform-box: view-box;
-  animation: bd-ripple 7.2s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
-}
-@keyframes bd-ripple {
-  0% {
-    transform: scale(0.4);
-    opacity: 0;
-  }
-  15% {
-    opacity: 0.85;
-  }
-  100% {
-    transform: scale(2.2);
-    opacity: 0;
-  }
-}
-.bd-drift {
-  animation: bd-drift 80s linear infinite;
-}
-@keyframes bd-drift {
-  to {
-    transform: translateX(-1600px);
-  }
-}
-.bd-flow {
-  animation: bd-flow 22s linear infinite;
-}
-@keyframes bd-flow {
-  to {
-    stroke-dashoffset: -1000;
-  }
-}
-.bd-shoot {
-  opacity: 0;
-  animation: bd-shoot 14s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-@keyframes bd-shoot {
-  0% {
-    opacity: 0;
-    transform: translateX(-220px);
-  }
-  2% {
-    opacity: 1;
-  }
-  9% {
-    opacity: 0;
-    transform: translateX(340px);
-  }
-  100% {
-    opacity: 0;
-    transform: translateX(340px);
-  }
-}
-.bd-rays {
-  animation: bd-rays 18s ease-in-out infinite;
-}
-@keyframes bd-rays {
-  0%,
-  100% {
-    transform: rotate(0);
-  }
-  25% {
-    transform: rotate(-1.6deg);
-  }
-  75% {
-    transform: rotate(1.6deg);
-  }
-}
-.bd-heat {
-  animation: bd-heat 7.8s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
-}
-@keyframes bd-heat {
-  0% {
-    transform: scale(1);
-    opacity: 0;
-  }
-  10% {
-    opacity: 0.8;
-  }
-  100% {
-    transform: scale(1.9);
-    opacity: 0;
-  }
-}
-.bd-sway {
-  animation: bd-sway 8s ease-in-out infinite;
-}
-@keyframes bd-sway {
-  0%,
-  100% {
-    transform: rotate(0);
-  }
-  25% {
-    transform: rotate(-3deg);
-  }
-  75% {
-    transform: rotate(3deg);
-  }
-}
-.bd-fall {
-  animation: bd-fall 10s linear infinite;
-}
-@keyframes bd-fall {
-  0% {
-    transform: translateY(-30px);
-    opacity: 0;
-  }
-  15% {
-    opacity: 1;
-  }
-  80% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(170px);
-    opacity: 0;
-  }
-}
 @media (min-width: 440px) and (max-width: 760px) {
-  .td-others {
+  .page-nav {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
-/* short screens, such as a phone held sideways */
+/* ---- short screens, such as a phone held sideways ---- */
 @media (max-height: 600px) {
-  .tp-frame {
-    padding: 10px 16px 12px;
+  :root {
+    --text-eyebrow: 11px;
+    --tracking-eyebrow: 0.22em;
   }
-  .tp-head {
+
+  .frame {
+    padding: 10px var(--space-4) var(--space-3);
+  }
+
+  .masthead {
     margin-top: 2px;
   }
-  .tp-eyebrow {
-    font-size: 11px;
-    letter-spacing: 0.22em;
-  }
-  .tp-swap {
+
+  .masthead-layer {
     gap: 6px;
   }
+
+  .theme-toggle {
+    --size: 34px;
+  }
 }
+
 @media (max-height: 600px) and (min-width: 761px) {
-  .td-page-inner {
-    --gap: 32px;
+  .page-content {
+    --gap: var(--space-6);
     padding-top: 48px;
   }
 }
+
 @media (max-height: 420px) {
-  .tp-eyebrow {
+  .eyebrow {
     display: none;
   }
 }
+
+
+/* 17. Accessibility =========================================================== */
+
+/* With a mouse, the cursor light replaces the pointer. The !important here (and its reset under
+   forced colours) is deliberate: it has to beat every cursor: pointer on the page. */
+@media (pointer: fine) {
+  html.has-cursor-light,
+  html.has-cursor-light * {
+    cursor: none !important;
+  }
+}
+
+@media (pointer: coarse), (hover: none) {
+  .cursor {
+    display: none;
+  }
+}
+
 @media (forced-colors: active) {
-  .td-card-body,
-  .td-box,
-  .td-flight-back,
-  .td-close {
+  html.has-cursor-light,
+  html.has-cursor-light * {
+    cursor: auto !important;
+  }
+
+  .cursor,
+  .card-mute,
+  .heavens,
+  .dust {
+    display: none;
+  }
+
+  .card-body,
+  .deck-box,
+  .flight-back,
+  .page-close {
     outline: 1px solid CanvasText;
   }
-  .td-mute {
-    display: none;
-  }
-  .td-heavens,
-  .tp-sky {
-    display: none;
+
+  .theme-toggle {
+    border: 1px solid ButtonText;
   }
 }

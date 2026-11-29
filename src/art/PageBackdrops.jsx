@@ -3,7 +3,7 @@
 // Every scene has its own slow motion. All animations either begin from their resting pose or start
 // part-way through their cycle (negative delays), so nothing jumps into place when a page opens.
 import { T } from "../theme.js";
-import { starPoints, rays, petals, leaf, cloud, moonPath } from "./shapes.js";
+import { starPoints, rays, petals, leaf, cloud, moonPath, pine } from "./shapes.js";
 
 const W = 1600, H = 1000;
 
@@ -18,7 +18,7 @@ function StarDust({ seed, count = 70, maxY = 0.82 }) {
     if (x > 600 && x < 1000) x = x < 800 ? x - 260 : x + 260;
     const big = r() < 0.18;
     out.push(big
-      ? <polygon key={i} className="tp-twinkle" style={{ animationDelay: `${-((i * 0.37) % 4)}s` }} points={starPoints(x, y, 6 + r() * 4, 1.6, 4)} fill={T.INK} />
+      ? <polygon key={i} className="fx-twinkle" style={{ animationDelay: `${-((i * 0.37) % 4)}s` }} points={starPoints(x, y, 6 + r() * 4, 1.6, 4)} fill={T.INK} />
       : <circle key={i} cx={x} cy={y} r={0.8 + r() * 1.2} fill={T.INK} />);
   }
   return <g>{out}</g>;
@@ -38,16 +38,10 @@ function Constellation({ pts, order, delay = 0 }) {
     <g>
       <path d={order.map((k, j) => `${j ? "L" : "M"}${pts[k][0]} ${pts[k][1]}`).join("")} fill="none" stroke={T.INK} strokeWidth="0.8" strokeDasharray="1 6" />
       {pts.map(([x, y, sz], i) => (
-        <polygon key={i} className="tp-twinkle" style={{ animationDelay: `${-((delay + i * 0.53) % 4)}s` }} points={starPoints(x, y, sz || 5, (sz || 5) * 0.28, 4)} fill={T.INK} />
+        <polygon key={i} className="fx-twinkle" style={{ animationDelay: `${-((delay + i * 0.53) % 4)}s` }} points={starPoints(x, y, sz || 5, (sz || 5) * 0.28, 4)} fill={T.INK} />
       ))}
     </g>
   );
-}
-
-// a small engraved pine
-function pine(x, y, h) {
-  const w = h * 0.42;
-  return `M${x} ${y} V${y - h * 0.18} M${x - w} ${y - h * 0.18} L${x} ${y - h * 0.62} L${x + w} ${y - h * 0.18}Z M${x - w * 0.8} ${y - h * 0.46} L${x} ${y - h * 0.86} L${x + w * 0.8} ${y - h * 0.46}Z M${x - w * 0.55} ${y - h * 0.72} L${x} ${y - h} L${x + w * 0.55} ${y - h * 0.72}Z`;
 }
 
 function ridge(seed, base, amp, step) {
@@ -80,7 +74,7 @@ function Hermit() {
       {Array.from({ length: 9 }, (_, i) => {
         const t = i / 8, x = 420 + t * 760, y = 150 - Math.sin(t * Math.PI) * 64;
         return (
-          <g key={i} className="bd-bob" style={{ animationDelay: `${-i * 0.9}s` }}>
+          <g key={i} className="scene-bob" style={{ animationDelay: `${-i * 0.9}s` }}>
             <circle cx={x} cy={y} r="15" fill={T.PAPER} stroke={T.INK} strokeWidth="1" />
             <path d={moonPath(x, y, 15, 0.2 + t * (Math.PI * 2 - 0.4))} fill="url(#tp-h45)" stroke={T.INK} strokeWidth="0.6" />
           </g>
@@ -89,26 +83,26 @@ function Hermit() {
       <path d="M1350 170 a46 46 0 1 0 38 68 a36 36 0 1 1 -38 -68Z" fill={T.INK} opacity="0.85" />
       <Constellation pts={[[1230, 330, 6], [1300, 300], [1370, 340, 7], [1440, 310], [1500, 380, 6], [1420, 430], [1340, 410]]} order={[0, 1, 2, 3, 4, 5, 6, 2]} />
       <Constellation pts={[[90, 560, 5], [150, 520], [200, 560, 6], [170, 620]]} order={[0, 1, 2, 3, 0]} delay={1.5} />
-      <g className="bd-turn-slow" style={{ transformOrigin: `${lx}px ${ly}px` }}>
+      <g className="scene-turn-slow" style={{ transformOrigin: `${lx}px ${ly}px` }}>
         <path d={rays(lx, ly, 40, 520, 64)} {...ink} strokeWidth="0.7" />
       </g>
       {[0, 1, 2].map((i) => (
-        <circle key={i} className="bd-pulse" style={{ animationDelay: `${-i * 2.4}s` }} cx={lx} cy={ly} r="60" {...ink} strokeWidth="1" vectorEffect="non-scaling-stroke" />
+        <circle key={i} className="scene-pulse" style={{ animationDelay: `${-i * 2.4}s` }} cx={lx} cy={ly} r="60" {...ink} strokeWidth="1" vectorEffect="non-scaling-stroke" />
       ))}
       <circle cx={lx} cy={ly} r="44" {...ink} strokeWidth="0.8" strokeDasharray="2 7" />
-      <polygon className="tp-twinkle" points={starPoints(lx, ly, 16, 6, 6)} fill={T.INK} />
+      <polygon className="fx-twinkle" points={starPoints(lx, ly, 16, 6, 6)} fill={T.INK} />
       {/* the lantern's beam sweeps slowly across the mountains */}
-      <g className="bd-sweep" style={{ transformOrigin: `${lx}px ${ly}px` }}>
+      <g className="scene-sweep" style={{ transformOrigin: `${lx}px ${ly}px` }}>
         <path d={`M${lx} ${ly} L1180 560 L1040 760 Z`} fill="url(#tp-h45)" opacity="0.28" />
         <path d={`M${lx} ${ly} L1180 560 M${lx} ${ly} L1040 760`} {...ink} strokeWidth="0.7" strokeDasharray="3 9" />
       </g>
       <path d={ridge(3, 700, 220, 150)} fill="url(#tp-h135)" stroke={T.INK} strokeWidth="1" opacity="0.6" />
-      <g className="bd-drift" style={{ animationDuration: "90s" }}>
+      <g className="scene-drift" style={{ animationDuration: "90s" }}>
         <path d={mistLine(690, 10, 160)} {...ink} strokeWidth="1" strokeDasharray="60 40" opacity="0.7" />
       </g>
       <path d={ridge(7, 800, 230, 190)} fill={T.PAPER} stroke={T.INK} strokeWidth="1.4" />
       <path d={ridge(7, 800, 230, 190)} fill="url(#tp-h45)" opacity="0.45" />
-      <g className="bd-drift" style={{ animationDuration: "64s", animationDirection: "reverse" }}>
+      <g className="scene-drift" style={{ animationDuration: "64s", animationDirection: "reverse" }}>
         <path d={mistLine(800, 8, 200)} {...ink} strokeWidth="1" strokeDasharray="100 60" opacity="0.6" />
       </g>
       <path d={ridge(11, 900, 160, 240)} fill={T.PAPER} stroke={T.INK} strokeWidth="1.6" />
@@ -137,18 +131,18 @@ function Wheel() {
   return (
     <g>
       <StarDust seed={10} count={90} />
-      <g className="bd-turn-rev" style={{ transformOrigin: "120px 900px" }}>{rim(120, 900, 360, 8)}</g>
-      <g className="bd-turn" style={{ transformOrigin: "1490px 120px" }}>{rim(1490, 120, 300, 8)}</g>
-      <g className="bd-turn-slow" style={{ transformOrigin: "60px 70px" }}>{rim(60, 70, 190, 6)}</g>
-      <g className="bd-turn-rev" style={{ transformOrigin: "1560px 960px" }}>{rim(1560, 960, 220, 6)}</g>
+      <g className="scene-turn-rev" style={{ transformOrigin: "120px 900px" }}>{rim(120, 900, 360, 8)}</g>
+      <g className="scene-turn" style={{ transformOrigin: "1490px 120px" }}>{rim(1490, 120, 300, 8)}</g>
+      <g className="scene-turn-slow" style={{ transformOrigin: "60px 70px" }}>{rim(60, 70, 190, 6)}</g>
+      <g className="scene-turn-rev" style={{ transformOrigin: "1560px 960px" }}>{rim(1560, 960, 220, 6)}</g>
       {/* the card's clouds, drifting in the corners */}
       {[[230, 230, 2.6, 1], [1240, 380, 2.2, -1], [300, 760, 2.2, 1], [1380, 820, 2.8, -1]].map(([x, y, sc, f], i) => (
-        <g key={`c${i}`} className="bd-bob" style={{ animationDelay: `${-i * 2.2}s`, animationDuration: "11s" }}>
+        <g key={`c${i}`} className="scene-bob" style={{ animationDelay: `${-i * 2.2}s`, animationDuration: "11s" }}>
           <path d={cloud(x, y, sc, f)} fill={T.PAPER} stroke={T.INK} strokeWidth="1.2" />
           <path d={cloud(x, y, sc, f)} fill="url(#tp-h45)" opacity="0.3" />
         </g>
       ))}
-      <g className="bd-turn-slow" style={{ transformOrigin: "800px 500px" }}>
+      <g className="scene-turn-slow" style={{ transformOrigin: "800px 500px" }}>
         <circle cx="800" cy="500" r="470" {...ink} strokeWidth="1.1" />
         <circle cx="800" cy="500" r="430" {...ink} strokeWidth="0.6" />
         <path d={rays(800, 500, 430, 470, 12)} {...ink} strokeWidth="1" />
@@ -160,7 +154,7 @@ function Wheel() {
       </g>
       <g transform="rotate(-12 800 500)">
         {[0, 1].map((k) => (
-          <path key={`cm${k}`} className="bd-flow" style={{ animationDuration: "26s", animationDelay: `${-k * 13}s` }} d={ellipse(920)} pathLength="1000" {...ink} strokeWidth="2.6" strokeLinecap="round" strokeDasharray="26 974" />
+          <path key={`cm${k}`} className="scene-flow" style={{ animationDuration: "26s", animationDelay: `${-k * 13}s` }} d={ellipse(920)} pathLength="1000" {...ink} strokeWidth="2.6" strokeLinecap="round" strokeDasharray="26 974" />
         ))}
         <path d={ellipse(1010)} {...ink} strokeWidth="5" strokeDasharray="1 16" opacity="0.6" />
         <path d={ellipse(1036)} {...ink} strokeWidth="0.7" />
@@ -198,7 +192,7 @@ function Magician() {
     const sq = (R, rot) => { const p = []; for (let i = 0; i < 4; i++) { const a = rot + (i * Math.PI) / 2; p.push(`${(cx + Math.cos(a) * R).toFixed(1)},${(cy + Math.sin(a) * R).toFixed(1)}`); } return p.join(" "); };
     return (
       <g>
-        <g className={up ? "bd-turn-slow" : "bd-turn-rev"} style={{ transformOrigin: `${cx}px ${cy}px` }}>
+        <g className={up ? "scene-turn-slow" : "scene-turn-rev"} style={{ transformOrigin: `${cx}px ${cy}px` }}>
           <circle cx={cx} cy={cy} r="200" {...ink} strokeWidth="1.6" />
           <circle cx={cx} cy={cy} r="186" {...ink} strokeWidth="0.7" />
           <path d={rays(cx, cy, 186, 200, 72)} {...ink} strokeWidth="0.6" />
@@ -208,7 +202,7 @@ function Magician() {
           })}
           <circle cx={cx} cy={cy} r="156" {...ink} strokeWidth="0.8" strokeDasharray="2 6" />
         </g>
-        <g className={up ? "bd-turn-rev" : "bd-turn-slow"} style={{ transformOrigin: `${cx}px ${cy}px` }}>
+        <g className={up ? "scene-turn-rev" : "scene-turn-slow"} style={{ transformOrigin: `${cx}px ${cy}px` }}>
           <polygon points={sq(148, Math.PI / 4)} {...ink} strokeWidth="1" />
           <polygon points={sq(148, 0)} {...ink} strokeWidth="0.7" />
           <circle cx={cx} cy={cy} r="104" {...ink} strokeWidth="1" />
@@ -231,7 +225,7 @@ function Magician() {
     <g>
       <circle cx={cx} cy={cy} r="236" {...ink} strokeWidth="0.7" strokeDasharray="2 9" />
       <circle cx={cx} cy={cy} r="266" {...ink} strokeWidth="0.5" />
-      <g className={dir > 0 ? "bd-turn" : "bd-turn-rev"} style={{ transformOrigin: `${cx}px ${cy}px` }}>
+      <g className={dir > 0 ? "scene-turn" : "scene-turn-rev"} style={{ transformOrigin: `${cx}px ${cy}px` }}>
         {[0.4, 2.5, 4.4].map((a, i) => (
           <g key={i}>
             <circle cx={cx + Math.cos(a) * 236} cy={cy + Math.sin(a) * 236} r={i === 1 ? 9 : 6} fill={T.PAPER} stroke={T.INK} strokeWidth="1.1" />
@@ -246,10 +240,10 @@ function Magician() {
     <g>
       <StarDust seed={1} count={72} maxY={0.98} />
       {/* as above, so below: light pours down from the top and rises from the bottom */}
-      <g className="bd-breathe" style={{ transformOrigin: "800px -160px" }}>
+      <g className="scene-breathe" style={{ transformOrigin: "800px -160px" }}>
         <path d={fan(800, -160, 230, 860, 53, Math.PI * 0.05, Math.PI * 0.95)} {...ink} strokeWidth="0.9" />
       </g>
-      <g className="bd-breathe" style={{ transformOrigin: "800px 1160px", animationDelay: "-5s" }}>
+      <g className="scene-breathe" style={{ transformOrigin: "800px 1160px", animationDelay: "-5s" }}>
         <path d={fan(800, 1160, 230, 860, 53, Math.PI * 1.05, Math.PI * 1.95)} {...ink} strokeWidth="0.9" />
       </g>
       <path d="M560 70 A520 520 0 0 0 1040 70" {...ink} strokeWidth="0.9" strokeDasharray="1 7" />
@@ -262,7 +256,7 @@ function Magician() {
             const x0 = cx + Math.cos(a0) * rr, y0 = cy + Math.sin(a0) * rr, x1 = cx + Math.cos(a1) * rr, y1 = cy + Math.sin(a1) * rr;
             return <path key={i} d={`M${x0.toFixed(1)} ${y0.toFixed(1)} A${rr} ${rr} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`} {...ink} strokeWidth={i === 1 ? 1.2 : 0.7} strokeDasharray={i % 2 ? "none" : "2 8"} />;
           })}
-          <polygon className="tp-twinkle" style={{ animationDelay: `${-k * 0.9}s` }}
+          <polygon className="fx-twinkle" style={{ animationDelay: `${-k * 0.9}s` }}
             points={starPoints(cx + (cx ? -1 : 1) * 118, cy + (cy ? -1 : 1) * 118, 10, 2.4, 4)} fill={T.INK} />
         </g>
       ))}
@@ -274,7 +268,7 @@ function Magician() {
       <polygon points="800,14 812,40 800,66 788,40" fill={T.PAPER} stroke={T.INK} strokeWidth="1.2" />
       <polygon points="800,934 812,960 800,986 788,960" fill={T.PAPER} stroke={T.INK} strokeWidth="1.2" />
       {Array.from({ length: 8 }, (_, i) => (
-        <polygon key={`sp${i}`} className="bd-rise" style={{ animationDelay: `${-i * 1.1}s` }} points={starPoints(800 + (i % 2 ? 9 : -9), 880, i % 3 ? 4 : 6, 1.2, 4)} fill={T.INK} />
+        <polygon key={`sp${i}`} className="scene-rise" style={{ animationDelay: `${-i * 1.1}s` }} points={starPoints(800 + (i % 2 ? 9 : -9), 880, i % 3 ? 4 : 6, 1.2, 4)} fill={T.INK} />
       ))}
       {circle(330, 500, true)}
       {circle(1270, 500, false)}
@@ -282,9 +276,9 @@ function Magician() {
       <path d={loop} {...ink} strokeWidth="0.6" strokeDasharray="1 9" transform="translate(0 -14)" />
       <path d={loop} {...ink} strokeWidth="0.6" strokeDasharray="2 10" transform="translate(800 500) scale(1.07 1.36) translate(-800 -500)" />
       {/* two points of light travelling the loop */}
-      <path className="bd-flow" d={loop} pathLength="1000" {...ink} strokeWidth="3.2" strokeDasharray="34 966" />
-      <path className="bd-flow" style={{ animationDelay: "-11s" }} d={loop} pathLength="1000" {...ink} strokeWidth="3.2" strokeDasharray="34 966" />
-      <polygon className="tp-twinkle" points={starPoints(800, 500, 18, 4, 4)} fill={T.INK} />
+      <path className="scene-flow" d={loop} pathLength="1000" {...ink} strokeWidth="3.2" strokeDasharray="34 966" />
+      <path className="scene-flow" style={{ animationDelay: "-11s" }} d={loop} pathLength="1000" {...ink} strokeWidth="3.2" strokeDasharray="34 966" />
+      <polygon className="fx-twinkle" points={starPoints(800, 500, 18, 4, 4)} fill={T.INK} />
     </g>
   );
 }
@@ -317,8 +311,8 @@ function StarField() {
   }
   const great = (cx, cy, R) => (
     <g>
-      <path className="bd-turn-rev" style={{ transformOrigin: `${cx}px ${cy}px` }} d={rays(cx, cy, R * 0.5, R * 2.3, 48)} stroke={T.INK} strokeWidth="0.5" />
-      <g className="bd-turn-slow" style={{ transformOrigin: `${cx}px ${cy}px` }}>
+      <path className="scene-turn-rev" style={{ transformOrigin: `${cx}px ${cy}px` }} d={rays(cx, cy, R * 0.5, R * 2.3, 48)} stroke={T.INK} strokeWidth="0.5" />
+      <g className="scene-turn-slow" style={{ transformOrigin: `${cx}px ${cy}px` }}>
         <polygon points={starPoints(cx, cy, R, R * 0.26, 8)} fill={T.PAPER} stroke={T.INK} strokeWidth="1.8" />
         <polygon points={starPoints(cx, cy, R * 0.7, R * 0.22, 8, -Math.PI / 2 + Math.PI / 8)} fill="url(#tp-h45)" stroke={T.INK} strokeWidth="0.9" />
       </g>
@@ -328,11 +322,11 @@ function StarField() {
     <g>
       {groups.map((g, i) => <path key={i} d={g.map((p, j) => `${j ? "L" : "M"}${pts[p][0]} ${pts[p][1]}`).join("")} fill="none" stroke={T.INK} strokeWidth="0.7" strokeDasharray="1 5" />)}
       {pts.map(([x, y, s], i) => (
-        <polygon key={i} className="tp-twinkle" style={{ animationDelay: `${-((i * 0.41) % 4)}s` }} points={starPoints(x, y, s, s * 0.28, i % 3 ? 4 : 8)} fill={T.INK} />
+        <polygon key={i} className="fx-twinkle" style={{ animationDelay: `${-((i * 0.41) % 4)}s` }} points={starPoints(x, y, s, s * 0.28, i % 3 ? 4 : 8)} fill={T.INK} />
       ))}
       {[[120, 90, 0], [980, 60, -5.5], [420, 210, -9]].map(([x, y, d], i) => (
         <g key={`s${i}`} transform={`translate(${x} ${y}) rotate(18)`}>
-          <g className="bd-shoot" style={{ animationDelay: `${d}s` }}>
+          <g className="scene-shoot" style={{ animationDelay: `${d}s` }}>
             <path d="M0 0 H-140" stroke={T.INK} strokeWidth="1.4" strokeLinecap="round" />
             <path d="M0 0 H-60" stroke={T.INK} strokeWidth="2.4" strokeLinecap="round" />
             <polygon points={starPoints(0, 0, 6, 1.6, 4)} fill={T.INK} />
@@ -348,7 +342,7 @@ function StarField() {
           <path d={`M${x - 26 * f} ${y} C${x - 40 * f} ${y + 18} ${x - 36 * f} ${y + 50} ${x - 6 * f} ${y + 62} C${x + 22 * f} ${y + 52} ${x + 30 * f} ${y + 22} ${x + 18 * f} ${y} Z M${x - 30 * f} ${y} L${x + 22 * f} ${y + 4}`} fill={T.PAPER} stroke={T.INK} strokeWidth="1.3" />
           <path d={`M${x + 20 * f} ${y + 14} C${x + 44 * f} ${y + 12} ${x + 44 * f} ${y + 44} ${x + 22 * f} ${y + 46}`} fill="none" stroke={T.INK} strokeWidth="1" />
           {[0, 8, 16].map((o) => (
-            <path key={o} className="bd-stream" style={{ animationDelay: `${-o * 0.2}s` }}
+            <path key={o} className="scene-stream" style={{ animationDelay: `${-o * 0.2}s` }}
               d={`M${x - 28 * f + o * f * 0.4} ${y + 2} C${x + 40 * f + o * f} ${y + 260} ${x + 30 * f + o * f} ${y + 520} ${x + 130 * f + o * f} ${y + 770}`}
               fill="none" stroke={T.INK} strokeWidth="0.9" strokeDasharray="10 14" />
           ))}
@@ -359,10 +353,10 @@ function StarField() {
       {ripples}
       {/* rings spreading on the water under each great star */}
       {[[290, 905], [1320, 905]].map(([x, y], k) => [0, 1, 2].map((i) => (
-        <ellipse key={`w${k}${i}`} className="bd-ripple" style={{ animationDelay: `${-(i * 2.4 + k * 1.1)}s`, transformOrigin: `${x}px ${y}px` }}
+        <ellipse key={`w${k}${i}`} className="scene-ripple" style={{ animationDelay: `${-(i * 2.4 + k * 1.1)}s`, transformOrigin: `${x}px ${y}px` }}
           cx={x} cy={y} rx="60" ry="14" fill="none" stroke={T.INK} strokeWidth="1" vectorEffect="non-scaling-stroke" />
       )))}
-      <path className="tp-shimmer" d="M290 830 V990 M280 840 V970 M300 840 V970 M1320 830 V990 M1310 840 V970 M1330 840 V970" stroke={T.INK} strokeWidth="1" strokeDasharray="5 5" />
+      <path className="fx-shimmer" d="M290 830 V990 M280 840 V970 M300 840 V970 M1320 830 V990 M1310 840 V970 M1330 840 V970" stroke={T.INK} strokeWidth="1" strokeDasharray="5 5" />
     </g>
   );
 }
@@ -374,7 +368,7 @@ function Sun() {
     <g key={`${x}-${y}`}>
       <path d={`M${x} ${y + 20 * s} C${x - 8} ${y + 80 * s} ${x + 8} ${y + 120 * s} ${x} ${940}`} {...ink} strokeWidth="1.6" />
       <path d={leaf(x, y + 90 * s, 40 * s, i % 2 ? -25 : -155)} fill={T.PAPER} stroke={T.INK} strokeWidth="1" />
-      <g className="bd-sway" style={{ transformOrigin: `${x}px ${y + 20 * s}px`, animationDelay: `${-i * 1.3}s` }}>
+      <g className="scene-sway" style={{ transformOrigin: `${x}px ${y + 20 * s}px`, animationDelay: `${-i * 1.3}s` }}>
         <path d={petals(x, y, 20 * s, 16, 24 * s, i)} fill={T.PAPER} stroke={T.INK} strokeWidth="1" />
         <circle cx={x} cy={y} r={20 * s} fill="url(#tp-dense)" stroke={T.INK} strokeWidth="1.2" />
       </g>
@@ -390,7 +384,7 @@ function Sun() {
     <g>
       <StarDust seed={19} count={30} maxY={0.6} />
       {/* clouds drifting across the top of the sky; the set repeats every 1600 so it loops without a seam */}
-      <g className="bd-drift" style={{ animationDuration: "140s" }}>
+      <g className="scene-drift" style={{ animationDuration: "140s" }}>
         {[0, W].map((off) => [[160, 150, 2.4, 1], [560, 90, 1.8, -1], [980, 170, 2.6, 1], [1360, 110, 2, -1]].map(([x, y, sc, f], i) => (
           <g key={`${off}-${i}`}>
             <path d={cloud(x + off, y, sc, f)} fill={T.PAPER} stroke={T.INK} strokeWidth="1.1" />
@@ -398,18 +392,18 @@ function Sun() {
           </g>
         )))}
       </g>
-      <g className="bd-rays" style={{ transformOrigin: "800px 1000px" }}>
+      <g className="scene-rays" style={{ transformOrigin: "800px 1000px" }}>
         <path d={rays(800, 1000, 300, 1300, 31, Math.PI)} {...ink} strokeWidth="1.3" />
         <path d={rays(800, 1000, 300, 900, 30, Math.PI + Math.PI / 31)} {...ink} strokeWidth="0.6" />
       </g>
       {[0, 1, 2].map((i) => (
-        <path key={i} className="bd-heat" style={{ animationDelay: `${-i * 2.6}s`, transformOrigin: "800px 1000px" }}
+        <path key={i} className="scene-heat" style={{ animationDelay: `${-i * 2.6}s`, transformOrigin: "800px 1000px" }}
           d="M560 1000 A240 240 0 0 1 1040 1000" {...ink} strokeWidth="1" vectorEffect="non-scaling-stroke" />
       ))}
-      <g className="bd-drift" style={{ animationDuration: "110s" }}>
+      <g className="scene-drift" style={{ animationDuration: "110s" }}>
         {[0, W].map((off) => [[220, 330, 1.2], [300, 300, 0.9], [760, 260, 1], [1180, 340, 1.3], [1260, 310, 0.8]].map(([x, y, sc], i) => (
           <g key={`bd${off}-${i}`} transform={`translate(${x + off} ${y}) scale(${sc})`}>
-            <path className="bd-flap" style={{ animationDelay: `${-i * 0.37}s` }} d="M-22 0 Q-11 -12 0 0 Q11 -12 22 0" fill="none" stroke={T.INK} strokeWidth="1.6" strokeLinecap="round" />
+            <path className="scene-flap" style={{ animationDelay: `${-i * 0.37}s` }} d="M-22 0 Q-11 -12 0 0 Q11 -12 22 0" fill="none" stroke={T.INK} strokeWidth="1.6" strokeLinecap="round" />
           </g>
         )))}
       </g>
@@ -429,7 +423,7 @@ function Sun() {
         return <g key={`ivy${k}`}><path d={d} fill="none" stroke={T.INK} strokeWidth="1.1" />{leaves}</g>;
       })}
       {[[520, 240], [1080, 240], [380, 120], [1220, 120], [700, 80], [900, 80], [240, 300], [1360, 300]].map(([x, y], i) => (
-        <path key={i} className="bd-fall" style={{ animationDelay: `${-i * 1.7}s` }} d={`M${x} ${y - 14} q9 12 0 18 q-9 -6 0 -18Z`} fill={T.PAPER} stroke={T.INK} strokeWidth="1" />
+        <path key={i} className="scene-fall" style={{ animationDelay: `${-i * 1.7}s` }} d={`M${x} ${y - 14} q9 12 0 18 q-9 -6 0 -18Z`} fill={T.PAPER} stroke={T.INK} strokeWidth="1" />
       ))}
     </g>
   );
@@ -440,7 +434,7 @@ const SCENES = { education: Hermit, work: Wheel, about: Magician, projects: Star
 export function PageBackdrop({ id }) {
   const Scene = SCENES[id];
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" className="td-backdrop" aria-hidden="true">
+    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" className="backdrop" aria-hidden="true">
       <Scene />
     </svg>
   );

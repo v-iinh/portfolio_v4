@@ -1,5 +1,4 @@
-// The faint engraved wheel that turns behind the cards and on each page.
-import { T } from "../theme.js";
+import { T, FONT } from "../theme.js";
 import { starPoints } from "../art/shapes.js";
 import { PROFILE } from "../data/content.js";
 
@@ -13,18 +12,18 @@ export function CelestialWheel({ size = 900, className = "" }) {
   }
   const words = PROFILE.words;
   return (
-    <svg className={`tp-wheel ${className}`} viewBox={`0 0 ${size} ${size}`} aria-hidden="true">
+    <svg className={`wheel ${className}`} viewBox={`0 0 ${size} ${size}`} aria-hidden="true">
       <defs><path id={`tp-ring-${size}`} d={`M${c} ${c} m-${R - 34} 0 a${R - 34} ${R - 34} 0 1 1 ${2 * (R - 34)} 0 a${R - 34} ${R - 34} 0 1 1 -${2 * (R - 34)} 0`} /></defs>
-      <g className="tp-wheel-outer" style={{ transformOrigin: `${c}px ${c}px` }}>
+      <g className="wheel-outer" style={{ transformOrigin: `${c}px ${c}px` }}>
         <circle cx={c} cy={c} r={R} fill="none" stroke={T.INK} strokeWidth="1.2" />
         <circle cx={c} cy={c} r={R - 22} fill="none" stroke={T.INK} strokeWidth="0.6" />
         <path d={ticks.join("")} stroke={T.INK} strokeWidth="0.8" />
-        <text fontFamily="'Cormorant Garamond', Georgia, serif" fontSize="17" letterSpacing="6" fill={T.INK}>
+        <text fontFamily={FONT.display} fontSize="17" letterSpacing="6" fill={T.INK}>
           <textPath href={`#tp-ring-${size}`}>{words + words}</textPath>
         </text>
         <circle cx={c} cy={c} r={R - 48} fill="none" stroke={T.INK} strokeWidth="0.6" />
       </g>
-      <g className="tp-wheel-inner" style={{ transformOrigin: `${c}px ${c}px` }}>
+      <g className="wheel-inner" style={{ transformOrigin: `${c}px ${c}px` }}>
         {Array.from({ length: 12 }, (_, i) => {
           const a = (i / 12) * Math.PI * 2, r1 = R * 0.36, r2 = R - 48;
           const sx = c + Math.cos(a + Math.PI / 12) * (R * 0.7), sy = c + Math.sin(a + Math.PI / 12) * (R * 0.7);

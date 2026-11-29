@@ -1,4 +1,4 @@
-// Small geometry helpers used to draw the engraved stars, rays, petals, leaves, clouds and moons.
+// Small geometry helpers used to draw the engraved stars, rays, petals, leaves, clouds, pines and moons.
 
 export function starPoints(cx, cy, R, r, n, rot = -Math.PI / 2) {
   const pts = [];
@@ -55,6 +55,12 @@ export function cloud(x, y, s, flip = 1) {
 
 export function flourish(x, y, sx, sy) { // corner curl
   return `M${x} ${y + 26 * sy}C${x} ${y + 10 * sy} ${x + 6 * sx} ${y + 4 * sy} ${x + 14 * sx} ${y + 6 * sy}C${x + 22 * sx} ${y + 8 * sy} ${x + 20 * sx} ${y + 18 * sy} ${x + 13 * sx} ${y + 17 * sy}C${x + 8 * sx} ${y + 16 * sy} ${x + 9 * sx} ${y + 11 * sy} ${x + 13 * sx} ${y + 11 * sy}M${x + 26 * sx} ${y}C${x + 10 * sx} ${y} ${x + 6 * sx} ${y + 4 * sy} ${x + 6 * sx} ${y + 10 * sy}`;
+}
+
+// A small engraved pine: trunk and three stacked boughs.
+export function pine(x, y, h) {
+  const w = h * 0.42;
+  return `M${x} ${y} V${y - h * 0.18} M${x - w} ${y - h * 0.18} L${x} ${y - h * 0.62} L${x + w} ${y - h * 0.18}Z M${x - w * 0.8} ${y - h * 0.46} L${x} ${y - h * 0.86} L${x + w * 0.8} ${y - h * 0.46}Z M${x - w * 0.55} ${y - h * 0.72} L${x} ${y - h} L${x + w * 0.55} ${y - h * 0.72}Z`;
 }
 
 export function moonPath(cx, cy, r, a) {

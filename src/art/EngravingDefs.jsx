@@ -1,7 +1,6 @@
 // Shared hatching patterns: every card shades with engraved lines instead of tone.
 import { T } from "../theme.js";
 
-// Shared hatching patterns: every card shades with engraved lines instead of tone.
 export function EngravingDefs() {
   return (
     <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
