@@ -82,13 +82,13 @@ export const PROJECTS = [
   {
     name: "Relief Route",
     when: "Jul 2024 - Nov 2024",
-    stack: "Groq, Google Maps API, React",
+    stack: "React, Firebase, REST APIs, Tailwind CSS",
     text: "Finds nearby emergency food resources in one map, with an admin dashboard to manage 200+ unregistered pantries and track engagement." },
   {
     name: "Instagram Data Tracker",
     when: "Jan 2025 – Mar 2025",
     stack: "JavaScript, GraphQL, Fetch API",
-    text: "Pulls follower data through GraphQL endpoints and compares snapshots over time to find new followers, unfollows and one-way connections, all client-side."
+    text: "Pulls follower data through GraphQL endpoints and compares snapshots over time to find new followers, unfollows and one-way connections."
   },
 ];
 
