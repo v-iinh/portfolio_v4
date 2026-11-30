@@ -20,7 +20,7 @@
    17. Accessibility       pointer types, forced colours
 
    To restyle a theme, edit only section 2. Colours drawn in JavaScript (the engravings and the
-   canvases) live in src/theme/theme.js; values that must agree are marked "matches theme.js".
+   canvases) live in src/theme/tokens.js; values that must agree are marked "matches tokens.js".
    ============================================================================= */
 
 
@@ -91,8 +91,8 @@
   color-scheme: dark;
 
   /* surfaces */
-  --color-paper: #0a0a0b;        /* matches META in theme.js */
-  --color-card-stock: #0f0e0d;   /* matches PAPER in theme.js */
+  --color-paper: #0a0a0b;        /* matches META in tokens.js */
+  --color-card-stock: #0f0e0d;   /* matches PAPER in tokens.js */
   --color-rule: rgba(200, 205, 212, 0.2);
   --color-rule-faint: rgba(200, 205, 212, 0.08);
 
@@ -103,7 +103,7 @@
   --color-text-body: #8f8b82;    /* page lead, entries and links */
   --color-text-muted: #8f8b82;   /* dates and page navigation */
 
-  /* the deck box (matches LINE and BOX in theme.js) */
+  /* the deck box (matches LINE and BOX in tokens.js) */
   --box-line: #d2b068;
   --box-body: linear-gradient(90deg, #030303, #181818 40%, #0d0d0d 62%, #020202);
 
