@@ -26,13 +26,14 @@ On Vercel, use build command `npm run build`; `vercel.json` sets the output dire
 
 - `src/data/content.js` — all text: your profile, the five cards (label, numeral, arcana, one-line description), the content of each page (work, projects, courses, skills). Edit this first.
 - `src/App.jsx` — the page itself: the deck box, the spread, hover behaviour and the flip-and-grow into each page. The spread layouts (`FAN` and `ROWS`, in card widths) and the timings are named constants at the top.
-- `src/themeTransition.js` — the day/night reveal (View Transitions, with a snapshot fallback).
+- `src/theme/transition.js` — the day/night reveal (View Transitions, with a snapshot fallback).
 - `src/art/cards.jsx` — the five engraved cards (Hermit, Wheel of Fortune, Magician, Star, Sun), and the card back.
 - `src/art/PageBackdrops.jsx` — the muted engraved scene behind each card's page, each with its own slow motion: the Hermit's lantern pulsing light over drifting mountain mist under an arc of moon phases, planets travelling the Wheel's orbits between turning rims and drifting clouds, light flowing around the Magician's infinity loop between two turning magic circles with orbiting satellites, under light that pours from above and rises from below, shooting stars and a Milky Way over the Star's rippling water, and heat rising off the Sun while clouds drift over and its flowers sway above an ivy-covered wall. Switching between pages crossfades one scene into the next.
 - `src/art/TarotBox.jsx` — the engraved deck box.
 - `src/art/shapes.js` and `src/art/EngravingDefs.jsx` — drawing helpers and the shared hatching patterns.
-- `src/components/` — `CardPage` (the open page), `SectionBody` (the entries on each page), `ThemeToggle` (the sun and moon), the background and effects (`Heavens`, `ConstellationField`, `Sky`, `CursorLight`, `CelestialWheel`, `Letters`) and `useCanvasLoop` (shared setup for the two canvases).
-- `src/theme.js` — the colours the engravings and canvases are drawn in for both themes, the SVG font stacks, and the saved theme choice.
+- `src/components/` — `CardPage` (the open page), `SectionBody` (the entries on each page), `ThemeToggle` (the sun and moon), the background and effects (`Heavens`, `ConstellationField`, `Sky`, `CursorLight`, `CelestialWheel`, `Letters`).
+- `src/hooks/` — `useCanvasLoop` (shared setup for the two canvases).
+- `src/theme/theme.js` — the colours the engravings and canvases are drawn in for both themes, the SVG font stacks, and the saved theme choice.
 - `src/styles.css` — layout, type, colours and animation, in 17 numbered sections listed at the top of the file. Shared design tokens (type, spacing, motion) are in section 1; every theme colour is in section 2; responsive rules are together in section 16.
 
 ## Behaviour worth knowing
@@ -51,7 +52,7 @@ On Vercel, use build command `npm run build`; `vercel.json` sets the output dire
 ## Changing the colours
 
 - Page colours, shadows, textures and the cursor light for both themes are CSS variables in section 2 of `src/styles.css`: the dark theme under `.app`, the light theme under `.app[data-theme="light"]`. Nothing else in the stylesheet refers to a theme, so changing a theme means editing only that block.
-- Engraving and canvas colours for both themes are in `THEMES` in `src/theme.js`: `INK` (card engraving), `SKY_INK` (the sky), `PAPER` (card stock), `LINE` and `BOX` (the deck box), the star-field colours and `META` (the browser bar colour). A few values appear in both files; each is marked "matches theme.js" in the CSS.
+- Engraving and canvas colours for both themes are in `THEMES` in `src/theme/theme.js`: `INK` (card engraving), `SKY_INK` (the sky), `PAPER` (card stock), `LINE` and `BOX` (the deck box), the star-field colours and `META` (the browser bar colour). A few values appear in both files; each is marked "matches theme.js" in the CSS.
 
 ## Naming
 

@@ -1,8 +1,8 @@
 // The page: the deck box, the spread of cards, and the card that flips into a page.
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { PROFILE, CARDS } from "./data/content.js";
-import { T, THEMES, setTheme, initialTheme, saveTheme } from "./theme.js";
-import { animateThemeChange } from "./themeTransition.js";
+import { T, THEMES, setTheme, initialTheme, saveTheme } from "./theme/theme.js";
+import { animateThemeChange } from "./theme/transition.js";
 import { starPoints } from "./art/shapes.js";
 import { EngravingDefs } from "./art/EngravingDefs.jsx";
 import { CardFace, CardBack } from "./art/cards.jsx";
@@ -100,7 +100,7 @@ export default function App() {
   // The tab title follows the open card ("Work · Vinh Tran"); index.html holds the home title.
   useEffect(() => {
     const card = page && CARDS.find((c) => c.id === section);
-    document.title = card ? `${PROFILE.name} · ${card.label}` : `${PROFILE.name}`;
+    document.title = card ? `${card.label} · ${PROFILE.name}` : `${PROFILE.name} · Software Engineer`;
   }, [page, section]);
 
   const frameRef = useRef(null), headRef = useRef(null), mainRef = useRef(null);

@@ -1,6 +1,6 @@
 // The five Major Arcana cards (each drawn in a 300 × 520 card) and the card back.
 import { useEffect, useRef } from "react";
-import { T, FONT } from "../theme.js";
+import { T, FONT } from "../theme/theme.js";
 import { starPoints, rays, wavyRays, petals, leaf, cloud, flourish, pine } from "./shapes.js";
 
 export function HermitArt() {

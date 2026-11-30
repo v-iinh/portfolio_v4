@@ -1,5 +1,5 @@
 // Shared hatching patterns: every card shades with engraved lines instead of tone.
-import { T } from "../theme.js";
+import { T } from "../theme/theme.js";
 
 export function EngravingDefs() {
   return (

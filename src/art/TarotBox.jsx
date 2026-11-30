@@ -1,5 +1,5 @@
 import { starPoints, rays, wavyRays, flourish } from "./shapes.js";
-import { T, FONT } from "../theme.js";
+import { T, FONT } from "../theme/theme.js";
 import { PROFILE } from "../data/content.js";
 
 // An engraved tarot box: sun and crescent moon in an arched window, stars, flourishes and a name ribbon.

@@ -20,7 +20,7 @@
    17. Accessibility       pointer types, forced colours
 
    To restyle a theme, edit only section 2. Colours drawn in JavaScript (the engravings and the
-   canvases) live in src/theme.js; values that must agree are marked "matches theme.js".
+   canvases) live in src/theme/theme.js; values that must agree are marked "matches theme.js".
    ============================================================================= */
 
 
@@ -1507,7 +1507,7 @@ body {
 
 
 /* 14. View transitions ========================================================
-   themeTransition.js sets data-theme-motion on <html>, along with --vx and --vy (the
+   theme/transition.js sets data-theme-motion on <html>, along with --vx and --vy (the
    toggle's centre) and --vr (a radius that covers the window). */
 
 ::view-transition-old(root),

@@ -1,5 +1,5 @@
 // The muted sky that sits behind everything: constellations, the wheel and the ring of moons.
-import { T } from "../theme.js";
+import { T } from "../theme/theme.js";
 import { CelestialWheel } from "./CelestialWheel.jsx";
 import { moonPath } from "../art/shapes.js";
 import { ConstellationField } from "./ConstellationField.jsx";
