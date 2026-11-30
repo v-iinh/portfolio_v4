@@ -100,7 +100,7 @@ export default function App() {
   // The tab title follows the open card ("Work · Vinh Tran"); index.html holds the home title.
   useEffect(() => {
     const card = page && CARDS.find((c) => c.id === section);
-    document.title = card ? `${card.label} · ${PROFILE.name}` : `${PROFILE.name} · Software Engineer`;
+    document.title = card ? `${PROFILE.name} · ${card.label}` : `${PROFILE.name}`;
   }, [page, section]);
 
   const frameRef = useRef(null), headRef = useRef(null), mainRef = useRef(null);
