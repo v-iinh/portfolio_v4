@@ -1,0 +1,241 @@
+%===================================================================
+%  FORMAT AND BASE FONT
+%===================================================================
+\documentclass[letterpaper,11pt]{article}
+
+%===================================================================
+%  PACKAGES
+%===================================================================
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+%===================================================================
+%  PAGE LAYOUT
+%===================================================================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\footskip}{12pt} % empty footer; silences fancyhdr warning
+
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+%--- ATS: keep the generated PDF machine readable ------------------
+\pdfgentounicode=1
+
+%--- ATS: embed searchable metadata --------------------------------
+\hypersetup{
+  pdftitle={Vinh Tran · Resume},
+  pdfauthor={Vinh Tran},
+  pdfsubject={Resume},
+  pdfkeywords={Software Engineer, Full-Stack Developer, React, Next.js, TypeScript,
+    JavaScript, Python, Java, Node.js, SQL, PostgreSQL, Firebase, REST API, SEO,
+    Web Performance, Automation, Data Analysis, GIS, ArcGIS}
+}
+
+%===================================================================
+%  CUSTOM COMMANDS
+%===================================================================
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+  \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%===================================================================
+%  RESUME STARTS HERE
+%===================================================================
+\begin{document}
+
+%-------------------------------------------------------------------
+%  HEADING
+%-------------------------------------------------------------------
+\begin{center}
+  \textbf{\Huge Vinh Tran} \\ \vspace{1pt}
+  \small 617-991-4573 $|$
+  \href{mailto:tran.v1@northeastern.edu}{tran.v1@northeastern.edu} $|$
+  \href{https://vtran.org}{vtran.org} $|$
+  \href{https://linkedin.com/in/viinh}{linkedin.com/in/viinh} $|$
+  \href{https://github.com/v-iinh}{github.com/v-iinh}
+\end{center}
+
+%-------------------------------------------------------------------
+%  EDUCATION
+%-------------------------------------------------------------------
+\section{Education}
+\resumeSubHeadingListStart
+
+  \resumeSubheading
+    {Northeastern University}{Boston, MA}
+    {Bachelor of Science in Computer Science, Concentration in Systems}{Expected May 2029}
+    \resumeItemListStart
+      \resumeItem{\textbf{Relevant Coursework:} Algorithms and Design, Computer Systems,
+        Introduction to Databases, Fundamentals of Software Engineering,
+        Program Design \& Implementation, Foundations of Cybersecurity, Discrete Structures}
+    \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%-------------------------------------------------------------------
+%  TECHNICAL SKILLS
+%-------------------------------------------------------------------
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.15in, label={}]
+  \small{\item{
+    \textbf{Languages}{: Java, Python, C, C++, SQL, TypeScript, JavaScript, HTML, CSS} \\
+    \textbf{Frameworks \& Libraries}{: React, Next.js, Node.js, Tailwind CSS, Material-UI,
+      Bootstrap, Three.js, Drizzle ORM} \\
+    \textbf{Developer Tools}{: Git, Linux, PostgreSQL, Firebase, Vercel, Netlify, ArcGIS,
+      VS Code, Figma, TouchDesigner}
+  }}
+\end{itemize}
+
+%-------------------------------------------------------------------
+%  EXPERIENCE
+%-------------------------------------------------------------------
+\section{Experience}
+\resumeSubHeadingListStart
+
+  % --- SPD Hospitality ---
+  \resumeSubheading
+    {Software Engineer Co-op}{Nov. 2026 -- Present}
+    {SPD Hospitality}{Boston, MA}
+    \resumeItemListStart
+      % TODO: replace every [bracket] with your real tools and numbers
+      \resumeItem{Developing and optimizing web applications for 3+ hospitality brands using Next.js, improving page load speed by 25\% and boosting search engine optimization.}
+      \resumeItem{Building automation tools with Python \& Node.js that streamline operational and
+        marketing workflows, saving the team 5+ hours of manual work per week.}
+    \resumeItemListEnd
+
+  % --- Hillel International ---
+  \resumeSubheading
+    {Data \& Development Intern}{Sep. 2026 -- Nov. 2026}
+    {Hillel International}{Boston, MA}
+    \resumeItemListStart
+      \resumeItem{Cleaned and standardized 1,400+ donor records, then migrated them to Hillel's
+        updated proprietary platform, reducing redundant entries by 10\% and improving data
+        reliability for fundraising efforts.}
+      \resumeItem{Analyzed giving history, donor connections, and engagement data to identify and
+        prioritize high-potential donors, producing a targeted outreach list of 200+ contacts.}
+    \resumeItemListEnd
+
+  % --- Boston Water & Sewer Commission ---
+  \resumeSubheading
+    {Information Technology Intern}{Jul. 2026 -- Sep. 2026}
+    {Boston Water \& Sewer Commission}{Boston, MA}
+    \resumeItemListStart
+      \resumeItem{Modernized legacy GIS applications with React tools that query, parse, and
+        structure ArcGIS REST API data.}
+      \resumeItem{Engineered a QR-code asset tracking system that automated device transfers,
+        saving hours of manual work.}
+      \resumeItem{Resolved 20+ Tier 1 support tickets across 5 departments, including
+        hardware and software troubleshooting, device imaging and deployment, and network
+        monitoring.}
+    \resumeItemListEnd
+
+  % --- Artists for Humanity ---
+  \resumeSubheading
+    {Software Developer}{Oct. 2023 -- Aug. 2025}
+    {Artists for Humanity}{Boston, MA}
+    \resumeItemListStart
+      \resumeItem{Built a React and Firebase work management app used by 15 interns to update and
+        track assignment progress.}
+      \resumeItem{Collaborated with a team to deliver 5+ full-stack, CMS-integrated client websites
+        with responsive design and SEO optimization; refactored front-end code to improve load
+        time by up to 200ms.}
+      \resumeItem{Developed and installed interactive projection-mapping software using OpenCV,
+        MediaPipe, and TouchDesigner, engaging 600+ attendees at live events.}
+    \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%-------------------------------------------------------------------
+%  PROJECTS
+%-------------------------------------------------------------------
+\section{Projects}
+\resumeSubHeadingListStart
+
+  % --- Socratic ---
+  \resumeProjectHeading
+    {\textbf{Socratic} $|$ \emph{Next.js, React, TypeScript, Clerk, Neon, Drizzle ORM, Tailwind CSS}}{Dec. 2024 -- Present}
+    \resumeItemListStart
+      \resumeItem{Developed a full-stack AI SaaS learning platform with user authentication, course
+        management, and video lessons.}
+      \resumeItem{Designed the UI with Tailwind CSS and built scalable backend APIs with Drizzle ORM
+        and Neon PostgreSQL.}
+      \resumeItem{Authored a research paper and case study on AI in education, presenting findings
+        to 400+ students.}
+    \resumeItemListEnd
+
+  % --- Relief Route (Unity Provisions) ---
+  \resumeProjectHeading
+    {\textbf{Relief Route} $|$ \emph{React, Firebase, REST APIs, Tailwind CSS}}{Jul. 2024 -- Nov. 2024}
+    \resumeItemListStart
+      \resumeItem{Led development of a React and Firebase web app that integrates REST APIs to map
+        nearby emergency food resources in real time, helping secure $\$$5,000 in grants at the
+        2025 YMCA Changemakers Summit.}
+      \resumeItem{Built an admin dashboard to manage 200+ unregistered food pantries and track user
+        engagement.}
+    \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%-------------------------------------------------------------------
+%  HONORS & AWARDS
+%-------------------------------------------------------------------
+\section{Honors \& Awards}
+\begin{itemize}[leftmargin=0.15in, label={}]
+  \small{\item{
+    \textbf{USA Computing Olympiad (USACO)}{: Silver Division} \\
+    \textbf{American Computer Science League (ACSL)}{: Regional Finalist}
+  }}
+\end{itemize}
+
+%-------------------------------------------------------------------
+\end{document}

@@ -57,3 +57,34 @@ On Vercel, use build command `npm run build`; `vercel.json` sets the output dire
 
 - Components use plain kebab-case classes (`.deck-box`, `.card-label`, `.page-nav`); states are `is-*` or `has-*`.
 - `fx-*` classes are the engravings' own motion (on the cards they move only while hovered); `scene-*` classes are the page backdrops' motion.
+
+## The resume
+
+The resume is written in LaTeX at `src/data/resume.tex`, next to `content.js`, so everything you edit to update the portfolio lives in `src/data/`. Every build compiles it into `public/resume.pdf`,
+which the site links to as `/resume.pdf`, so editing the `.tex` file and pushing is all it takes to update it.
+
+- `npm run resume` compiles just the resume, so you can check it before pushing.
+- `npm run build` (what Vercel runs) compiles the resume, then builds the site.
+
+It compiles through LaTeX-on-HTTP (https://github.com/YtoTech/latex-on-http), a free public LaTeX compiler:
+no API key, no account, and no LaTeX installed anywhere. The script is `scripts/build-resume.mjs`.
+
+- If the `.tex` has a LaTeX error, the build stops and prints the error with its line number,
+  so a broken resume is never published.
+- If the compile service is down or can't be reached, the build keeps the last good
+  `public/resume.pdf` and carries on, so an outage never takes the site down. That's why
+  `public/resume.pdf` stays committed: commit it after running `npm run resume` so the fallback is current.
+- To use a different LaTeX-on-HTTP server (for example one you host yourself), set the
+  `LATEX_API_URL` environment variable to its `/builds/sync` address.
+
+## Search engines and link previews
+
+- `index.html` holds the page title, description, canonical address, link-preview tags (Open Graph for
+  LinkedIn, iMessage and Slack; Twitter/X cards) and structured data describing you as a Person, with
+  links to LinkedIn, GitHub and the resume. They all assume the site lives at **https://vtran.org/**;
+  if the address changes, search `index.html`, `public/robots.txt` and `public/sitemap.xml` for `vtran.org`.
+- `public/og-image.jpg` (1200 × 627) is the image shown when the link is shared.
+- `public/robots.txt` and `public/sitemap.xml` tell search engines what to crawl. After deploying,
+  add the site in Google Search Console and submit `https://vtran.org/sitemap.xml` to get it indexed sooner.
+- The tab title follows the open card ("Work · Vinh Tran").
+- Visitors and crawlers without JavaScript see a short summary with links to the resume and profiles.

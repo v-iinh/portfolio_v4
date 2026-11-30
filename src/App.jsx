@@ -97,6 +97,12 @@ export default function App() {
   const [leavingScene, setLeavingScene] = useState(null); // the backdrop fading out under the next one
   const [status, setStatus] = useState("");      // announced to screen readers
 
+  // The tab title follows the open card ("Work · Vinh Tran"); index.html holds the home title.
+  useEffect(() => {
+    const card = page && CARDS.find((c) => c.id === section);
+    document.title = card ? `${PROFILE.name} · ${card.label}` : `${PROFILE.name}`;
+  }, [page, section]);
+
   const frameRef = useRef(null), headRef = useRef(null), mainRef = useRef(null);
   const stageRef = useRef(null), boxRef = useRef(null), flightRef = useRef(null);
   const cardRefs = useRef({});

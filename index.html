@@ -5,18 +5,80 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#0A0A0B" />
+
+    <!-- Search -->
     <title>Vinh Tran</title>
-    <meta name="description" content="Vinh Tran, computer science student at Northeastern University. Data tools, web apps and interactive installations." />
+    <meta name="description" content="Vinh Tran is a software engineer and Northeastern computer science student in Boston, building full-stack web apps, data tools and interactive software." />
+    <meta name="author" content="Vinh Tran" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://vtran.org/" />
+
+    <!-- Link previews (LinkedIn, iMessage, Slack, Facebook) -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Vinh Tran" />
     <meta property="og:title" content="Vinh Tran" />
-    <meta property="og:description" content="Computer science at Northeastern. Data tools, web apps and interactive installations." />
-    <meta property="og:type" content="website" />
+    <meta property="og:description" content="Software engineer and Northeastern computer science student building full-stack web apps, data tools and interactive software." />
+    <meta property="og:url" content="https://vtran.org/" />
+    <meta property="og:image" content="https://vtran.org/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="627" />
+    <meta property="og:image:alt" content="Vinh Tran's portfolio: five engraved tarot cards fanned above a deck box, shown half in light mode and half in dark mode." />
+    <meta property="og:locale" content="en_US" />
+    <meta property="profile:first_name" content="Vinh" />
+    <meta property="profile:last_name" content="Tran" />
+
+    <!-- Link previews on X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Vinh Tran" />
+    <meta name="twitter:description" content="Software engineer and Northeastern computer science student building full-stack web apps, data tools and interactive software." />
+    <meta name="twitter:image" content="https://vtran.org/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Vinh Tran's portfolio: five engraved tarot cards fanned above a deck box, shown half in light mode and half in dark mode." />
+
+    <!-- Icons -->
     <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <!-- Who this site is about, for search engines -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Vinh Tran",
+        "url": "https://vtran.org/",
+        "image": "https://vtran.org/og-image.jpg",
+        "jobTitle": "Software Engineer",
+        "description": "Software engineer and computer science student at Northeastern University, concentrating in systems.",
+        "email": "mailto:officiallyvt@gmail.com",
+        "address": { "@type": "PostalAddress", "addressLocality": "Boston", "addressRegion": "MA", "addressCountry": "US" },
+        "affiliation": { "@type": "CollegeOrUniversity", "name": "Northeastern University", "url": "https://www.northeastern.edu/" },
+        "worksFor": { "@type": "Organization", "name": "SPD Hospitality" },
+        "knowsAbout": ["Software Engineering", "Full-Stack Development", "React", "Next.js", "TypeScript", "JavaScript", "Python", "Java", "Node.js", "SQL", "PostgreSQL", "Firebase", "GIS"],
+        "sameAs": ["https://linkedin.com/in/viinh", "https://github.com/v-iinh"],
+        "subjectOf": { "@type": "DigitalDocument", "name": "Vinh Tran — Resume", "url": "https://vtran.org/resume.pdf", "encodingFormat": "application/pdf" }
+      }
+    </script>
+
+    <noscript><style>body { margin: 0; background: #0a0a0b; }</style></noscript>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link id="tp-fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" />
   </head>
   <body>
     <div id="root"></div>
+    <!-- For visitors and crawlers that don't run JavaScript -->
+    <noscript>
+      <main style="max-width: 40rem; margin: 4rem auto; padding: 0 1.5rem; font-family: Georgia, serif; line-height: 1.6; color: #ac9d85;">
+        <h1>Vinh Tran</h1>
+        <p>Software engineer and computer science student at Northeastern University in Boston, concentrating in systems. I build full-stack web apps, data tools and interactive software.</p>
+        <p>
+          <a href="/resume.pdf" style="color: #c8a55a;">Resume (PDF)</a> ·
+          <a href="https://linkedin.com/in/viinh" style="color: #c8a55a;">LinkedIn</a> ·
+          <a href="https://github.com/v-iinh" style="color: #c8a55a;">GitHub</a> ·
+          <a href="mailto:officiallyvt@gmail.com" style="color: #c8a55a;">officiallyvt@gmail.com</a>
+        </p>
+        <p>This portfolio is an interactive deck of tarot cards and needs JavaScript to open.</p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
