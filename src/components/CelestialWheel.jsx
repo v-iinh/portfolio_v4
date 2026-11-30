@@ -1,4 +1,4 @@
-import { T, FONT } from "../theme/theme.js";
+import { T, FONT } from "../theme/tokens.js";
 import { starPoints } from "../art/shapes.js";
 import { PROFILE } from "../data/content.js";
 

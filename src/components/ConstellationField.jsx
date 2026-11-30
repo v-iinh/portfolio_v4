@@ -2,7 +2,7 @@
 // drift, link up with fine silver lines when they come near each other, reach toward the pointer with
 // gold lines, ease away from it, and scatter when you click. Works with touch too.
 import { useRef } from "react";
-import { T } from "../theme/theme.js";
+import { T } from "../theme/tokens.js";
 import { useCanvasLoop } from "../hooks/useCanvasLoop.js";
 
 const PUSH = 96;   // how close the pointer has to be to nudge a star away

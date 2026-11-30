@@ -2,7 +2,7 @@
 // that fills the page edge to edge, with most of the detail at the sides so the text column stays clear.
 // Every scene has its own slow motion. All animations either begin from their resting pose or start
 // part-way through their cycle (negative delays), so nothing jumps into place when a page opens.
-import { T } from "../theme/theme.js";
+import { T } from "../theme/tokens.js";
 import { starPoints, rays, petals, leaf, cloud, moonPath, pine } from "./shapes.js";
 
 const W = 1600, H = 1000;

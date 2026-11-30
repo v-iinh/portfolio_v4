@@ -1,6 +1,6 @@
 // Drifting dust across the sky, drawn on one canvas.
 import { useRef } from "react";
-import { T } from "../theme/theme.js";
+import { T } from "../theme/tokens.js";
 import { useCanvasLoop } from "../hooks/useCanvasLoop.js";
 
 export function Sky() {

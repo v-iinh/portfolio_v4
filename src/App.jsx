@@ -1,7 +1,7 @@
 // The page: the deck box, the spread of cards, and the card that flips into a page.
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { PROFILE, CARDS } from "./data/content.js";
-import { T, THEMES, setTheme, initialTheme, saveTheme } from "./theme/theme.js";
+import { T, THEMES, setTheme, initialTheme, saveTheme } from "./theme/tokens.js";
 import { animateThemeChange } from "./theme/transition.js";
 import { starPoints } from "./art/shapes.js";
 import { EngravingDefs } from "./art/EngravingDefs.jsx";
