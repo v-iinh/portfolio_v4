@@ -1,91 +1,307 @@
-# Vinh Tran — tarot deck portfolio
+# Vinh Tran — Tarot Deck Portfolio
 
-A tarot-deck portfolio built with React and Vite, with a dark theme (black, silver and muted gold) and a light theme (paper and ink). A deck box sits in the middle of the screen; click it and it glides down, the lid opens, and five engraved Major Arcana cards rise out and fan into a spread. Click a card and it flips over and grows into that section's page.
+An interactive, tarot-inspired portfolio built with React and Vite. The experience centers around an engraved deck of five Major Arcana cards, each representing a section of my portfolio.
 
-## Run it
+The deck sits at the center of the screen. Opening it reveals five cards that rise and fan into a spread. Selecting a card triggers an animated flip and expansion into its corresponding page.
 
-You need Node.js 18 or newer.
+The visual design features two themes: a dark palette of black, silver, and muted gold, and a light palette inspired by paper and ink. Engraved illustrations, subtle motion, and celestial details bring the experience to life.
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 18 or newer
+- npm
+
+### Installation
+
+Clone the repository, install dependencies, and start the development server:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Then open the address Vite prints (usually http://localhost:5173).
+Open the local URL printed by Vite, usually `http://localhost:5173`.
 
-## Build and deploy
+## Build & Deployment
+
+### Production Build
 
 ```bash
-npm run build      # outputs to dist/
-npm run preview    # serves dist/ locally to check it
+npm run build
 ```
 
-On Vercel, use build command `npm run build`; `vercel.json` sets the output directory to `dist`. On Netlify, use build command `npm run build` and output directory `dist`.
+The production build is generated in the `dist/` directory.
 
-## Where things live
+To preview the production build locally:
 
-- `src/data/content.js` — all text: your profile, the five cards (label, numeral, arcana, one-line description), the content of each page (work, projects, courses, skills). Edit this first.
-- `src/App.jsx` — the page itself: the deck box, the spread, hover behaviour and the flip-and-grow into each page. The spread layouts (`FAN` and `ROWS`, in card widths) and the timings are named constants at the top.
-- `src/theme/transition.js` — the day/night reveal (View Transitions, with a snapshot fallback).
-- `src/art/cards.jsx` — the five engraved cards (Hermit, Wheel of Fortune, Magician, Star, Sun), and the card back.
-- `src/art/PageBackdrops.jsx` — the muted engraved scene behind each card's page, each with its own slow motion: the Hermit's lantern pulsing light over drifting mountain mist under an arc of moon phases, planets travelling the Wheel's orbits between turning rims and drifting clouds, light flowing around the Magician's infinity loop between two turning magic circles with orbiting satellites, under light that pours from above and rises from below, shooting stars and a Milky Way over the Star's rippling water, and heat rising off the Sun while clouds drift over and its flowers sway above an ivy-covered wall. Switching between pages crossfades one scene into the next.
-- `src/art/TarotBox.jsx` — the engraved deck box.
-- `src/art/shapes.js` and `src/art/EngravingDefs.jsx` — drawing helpers and the shared hatching patterns.
-- `src/components/` — `CardPage` (the open page), `SectionBody` (the entries on each page), `ThemeToggle` (the sun and moon), the background and effects (`Heavens`, `ConstellationField`, `Sky`, `CursorLight`, `CelestialWheel`, `Letters`).
-- `src/hooks/` — `useCanvasLoop` (shared setup for the two canvases).
-- `src/theme/tokens.js` — the colours the engravings and canvases are drawn in for both themes, the SVG font stacks, and the saved theme choice.
-- `src/styles.css` — layout, type, colours and animation, in 17 numbered sections listed at the top of the file. Shared design tokens (type, spacing, motion) are in section 1; every theme colour is in section 2; responsive rules are together in section 16.
+```bash
+npm run preview
+```
 
-## Behaviour worth knowing
+### Deployment
 
-- **Light and dark mode:** the sun and moon button on the bottom edge of the frame switches themes. Day opens out of the button in a widening circle; night closes in, with the day shrinking back into the button. This uses View Transitions where the browser has them and a snapshot fallback elsewhere. The choice is saved in the browser, and first-time visitors get their system setting.
-- **The deck box:** the sun on the deck box turns while the box is hovered or focused.
-- **The cards:** five engraved Major Arcana in `src/art/cards.jsx`. Every line draws itself in as the cards come out of the box, and each card's details move only while it is hovered.
-- **Card labels:** once the cards land, a small italic label under each one names the page it opens (the card's `label` in `src/data/content.js`). The label under the hovered card brightens; the others soften.
-- **Opening a card:** the card lifts from exactly where it is drawn, flips and grows to fill the screen, and the page's text fades in once it lands. Each page is one centred column of entries over a muted, full-width engraved scene for that card, and links back to the deck and to the other cards. Closing returns the card to its spot in the spread.
+The project can be deployed to Vercel or Netlify.
 
-- **Responsive:** card size is worked out from the space below the heading, and the spread switches between one fanned row and two rows, whichever lets the cards be larger. The homepage is always exactly one screen; only an opened page scrolls.
-- **Keyboard and screen readers:** Tab reaches the deck and the cards, Enter opens them, focus stays inside an open page, and Escape closes it and returns focus to the card. Opening and closing the deck is announced.
-- **Reduce Motion (not yet implemented):** the intent is that if a visitor has it turned on, the glides and fades stay, and the 3D flip, spinning, twinkling, line drawing, sparkle trail and pointer trail are switched off.
-- **Touch screens:** the pointer light is not drawn on phones and tablets; the star field still responds to touch.
+| Setting | Value |
+|---|---|
+| Build command | `npm run build` |
+| Output directory | `dist` |
 
-## Changing the colours
+Vercel uses `vercel.json` to configure the output directory. Netlify can use the settings above directly.
 
-- Page colours, shadows, textures and the cursor light for both themes are CSS variables in section 2 of `src/styles.css`: the dark theme under `.app`, the light theme under `.app[data-theme="light"]`. Nothing else in the stylesheet refers to a theme, so changing a theme means editing only that block.
-- Engraving and canvas colours for both themes are in `THEMES` in `src/theme/tokens.js`: `INK` (card engraving), `SKY_INK` (the sky), `PAPER` (card stock), `LINE` and `BOX` (the deck box), the star-field colours and `META` (the browser bar colour). A few values appear in both files; each is marked "matches tokens.js" in the CSS.
+## Project Structure
 
-## Naming
+### Application & Content
 
-- Components use plain kebab-case classes (`.deck-box`, `.card-label`, `.page-nav`); states are `is-*` or `has-*`.
-- `fx-*` classes are the engravings' own motion (on the cards they move only while hovered); `scene-*` classes are the page backdrops' motion.
+| File | Description |
+|---|---|
+| `src/App.jsx` | Main application, deck interaction, card spread, and page transitions |
+| `src/data/content.js` | Portfolio content, card metadata, and page entries |
+| `src/data/resume.tex` | LaTeX source for the downloadable resume |
+| `src/styles.css` | Layout, typography, themes, and animations |
 
-## The resume
+### Artwork & Visual Effects
 
-The resume is written in LaTeX at `src/data/resume.tex`, next to `content.js`, so everything you edit to update the portfolio lives in `src/data/`. Every build compiles it into `public/resume.pdf`,
-which the site links to as `/resume.pdf`, so editing the `.tex` file and pushing is all it takes to update it.
+| File | Description |
+|---|---|
+| `src/art/cards.jsx` | Engraved illustrations for the five Major Arcana cards and card back |
+| `src/art/TarotBox.jsx` | Engraved deck box illustration |
+| `src/art/PageBackdrops.jsx` | Animated, engraved backgrounds for each portfolio page |
+| `src/art/shapes.js` | Shared drawing helpers |
+| `src/art/EngravingDefs.jsx` | Shared engraving patterns and SVG definitions |
 
-- `npm run resume` compiles just the resume, so you can check it before pushing.
-- `npm run build` (what Vercel runs) compiles the resume, then builds the site.
+### Components, Hooks & Themes
 
-It compiles through LaTeX-on-HTTP (https://github.com/YtoTech/latex-on-http), a free public LaTeX compiler:
-no API key, no account, and no LaTeX installed anywhere. The script is `scripts/build-resume.mjs`.
+| Directory / File | Description |
+|---|---|
+| `src/components/` | Page layouts, navigation, theme toggle, and visual effects |
+| `src/hooks/useCanvasLoop` | Shared setup for the two animation canvases |
+| `src/theme/tokens.js` | Theme colors for illustrations, canvases, and browser UI |
+| `src/theme/transition.js` | Day/night transitions using View Transitions with a snapshot fallback |
 
-- If the `.tex` has a LaTeX error, the build stops and prints the error with its line number,
-  so a broken resume is never published.
-- If the compile service is down or can't be reached, the build keeps the last good
-  `public/resume.pdf` and carries on, so an outage never takes the site down. That's why
-  `public/resume.pdf` stays committed: commit it after running `npm run resume` so the fallback is current.
-- To use a different LaTeX-on-HTTP server (for example one you host yourself), set the
-  `LATEX_API_URL` environment variable to its `/builds/sync` address.
+## Experience & Interactions
 
-## Search engines and link previews
+### The Deck
 
-- `index.html` holds the page title, description, canonical address, link-preview tags (Open Graph for
-  LinkedIn, iMessage and Slack; Twitter/X cards) and structured data describing you as a Person, with
-  links to LinkedIn, GitHub and the resume. They all assume the site lives at **https://vtran.org/**;
-  if the address changes, search `index.html`, `public/robots.txt` and `public/sitemap.xml` for `vtran.org`.
-- `public/og-image.jpg` (1200 × 627) is the image shown when the link is shared.
-- `public/robots.txt` and `public/sitemap.xml` tell search engines what to crawl. After deploying,
-  add the site in Google Search Console and submit `https://vtran.org/sitemap.xml` to get it indexed sooner.
-- The tab title follows the open card ("Work · Vinh Tran").
-- Visitors and crawlers without JavaScript see a short summary with links to the resume and profiles.
+The portfolio opens with a centered, engraved deck box. Clicking it moves the box downward, opens the lid, and reveals five Major Arcana cards.
+
+The cards rise from the box and fan into a spread. Their engraved illustrations draw themselves in as they appear.
+
+- The deck's engraved sun rotates while the box is hovered or focused.
+- Each card has a subtle, independent animation that activates on hover.
+- A small italic label appears beneath each card, identifying the section it opens.
+- Hovering over a card brightens its label while softening the others.
+
+The spread automatically adapts to the available space, switching between a single fanned row and two rows to maximize card size.
+
+### Opening a Page
+
+Selecting a card triggers a transition that begins at its exact position in the spread.
+
+The card lifts, flips, and expands to fill the screen. Once the transition completes, the page content fades into view.
+
+Each page features:
+
+- A centered column of portfolio entries.
+- A full-width engraved background unique to the selected card.
+- Navigation back to the deck and between the other cards.
+- A page-specific browser title, such as `Work · Vinh Tran`.
+
+Closing a page returns the card to its original position in the spread.
+
+### Engraved Page Backgrounds
+
+Each Major Arcana card has its own animated scene. The backgrounds are drawn in a muted, engraved style and crossfade when switching between pages.
+
+| Card | Scene |
+|---|---|
+| The Hermit | A lantern illuminates drifting mountain mist beneath the phases of the moon. |
+| Wheel of Fortune | Planets travel along orbital paths between turning rims and drifting clouds. |
+| The Magician | Light flows around an infinity loop, surrounded by rotating magic circles and orbiting satellites. |
+| The Star | Shooting stars and a Milky Way overlook rippling water. |
+| The Sun | Heat rises from the sun as clouds drift and flowers sway above an ivy-covered wall. |
+
+## Themes & Visual Design
+
+The portfolio includes a dark and a light theme, both designed around the engraved illustrations.
+
+The sun and moon button along the bottom edge of the frame controls the theme.
+
+- The dark theme uses black, silver, and muted gold.
+- The light theme uses a paper-and-ink palette.
+- First-time visitors inherit their system color preference.
+- The selected theme is saved in the browser.
+
+Theme changes use the browser's View Transitions API when available, with a snapshot fallback for unsupported browsers.
+
+The day transition expands outward from the theme button in a circular reveal. The night transition reverses the effect, closing back into the button.
+
+### Changing the Colors
+
+Theme colors are defined in two places.
+
+**Application colors:** Edit the CSS variables in section 2 of `src/styles.css`.
+
+- `.app` defines the dark theme.
+- `.app[data-theme="light"]` defines the light theme.
+
+All theme-specific page colors, shadows, textures, and cursor-light colors are defined in these blocks.
+
+**Illustration and canvas colors:** Edit the `THEMES` object in `src/theme/tokens.js`.
+
+This includes:
+
+- `INK` — card engraving
+- `SKY_INK` — sky illustrations
+- `PAPER` — card stock
+- `LINE` and `BOX` — deck box
+- Star-field colors
+- `META` — browser theme color
+
+Some colors appear in both files. Corresponding CSS variables are marked with comments referencing `tokens.js`.
+
+## Accessibility & Responsive Design
+
+### Responsive Layout
+
+The homepage is designed to fit within a single screen, while opened portfolio pages are scrollable.
+
+Card sizes are calculated from the available space beneath the heading. The spread automatically switches between one and two rows depending on which layout allows the cards to appear larger.
+
+On touch devices, the pointer light is disabled while the star field remains responsive to touch.
+
+### Keyboard & Screen Reader Support
+
+- The deck and cards are accessible through keyboard navigation.
+- Enter opens the focused deck or card.
+- Focus remains within an open page.
+- Escape closes the page and returns focus to the originating card.
+- Opening and closing the deck is announced to screen readers.
+
+### Reduced Motion
+
+Reduced-motion support is planned but not yet implemented.
+
+The intended behavior is to preserve essential glides and fades while disabling more intensive effects, including 3D flips, spinning, twinkling, line drawing, sparkle trails, and pointer trails.
+
+## Resume Generation
+
+The resume is maintained in LaTeX at `src/data/resume.tex`, alongside the portfolio content.
+
+Every production build compiles the LaTeX source into `public/resume.pdf`, which the website serves at `/resume.pdf`.
+
+### Available Scripts
+
+```bash
+npm run resume
+```
+
+Compiles the resume independently so it can be checked before deployment.
+
+```bash
+npm run build
+```
+
+Compiles the resume and builds the production website.
+
+### Compilation
+
+The resume is compiled using [LaTeX-on-HTTP](https://github.com/YtoTech/latex-on-http), a public LaTeX compilation service.
+
+No API key, account, or local LaTeX installation is required.
+
+The compilation script is located at `scripts/build-resume.mjs`.
+
+The build process handles failures as follows:
+
+- **LaTeX errors:** The build stops and reports the error, including its line number.
+- **Compilation service outages:** The build retains the last successfully compiled `public/resume.pdf` and continues.
+
+The existing PDF is committed to the repository to ensure a working fallback is available.
+
+After updating the resume, run `npm run resume` and commit the updated PDF alongside the LaTeX source.
+
+### Using a Different Compiler
+
+To use another LaTeX-on-HTTP server, such as a self-hosted instance, configure the `LATEX_API_URL` environment variable to point to its `/builds/sync` endpoint.
+
+## Search Engine Optimization
+
+The website includes metadata and structured data to support search engine indexing and link previews.
+
+### Metadata & Structured Data
+
+`index.html` contains:
+
+- Page title and description.
+- Canonical URL.
+- Open Graph metadata for LinkedIn, iMessage, and Slack.
+- Twitter/X link preview metadata.
+- Person structured data linking to my LinkedIn, GitHub, and resume.
+
+The metadata assumes the website is hosted at `https://vtran.org/`.
+
+If the domain changes, update the references in:
+
+- `index.html`
+- `public/robots.txt`
+- `public/sitemap.xml`
+
+### Link Previews
+
+The social sharing image is located at `public/og-image.jpg` and measures 1200 × 627 pixels.
+
+### Crawling & Indexing
+
+The repository includes:
+
+- `public/robots.txt` — crawling instructions for search engines.
+- `public/sitemap.xml` — URLs available for indexing.
+
+After deployment, add the website to [Google Search Console](https://search.google.com/search-console/) and submit `https://vtran.org/sitemap.xml` to help Google discover the site.
+
+### JavaScript & Accessibility Fallbacks
+
+Visitors and crawlers without JavaScript receive a short summary of the portfolio, with links to the resume and profile pages.
+
+## Development Conventions
+
+### CSS Naming
+
+- Components use kebab-case classes, such as `.deck-box`, `.card-label`, and `.page-nav`.
+- State classes use `is-*` or `has-*` prefixes.
+- `fx-*` classes control engraving animations, which activate only while the cards are hovered.
+- `scene-*` classes control the animated page backgrounds.
+
+### Stylesheet Organization
+
+`src/styles.css` is organized into 17 numbered sections, listed at the top of the file.
+
+- Section 1 contains shared design tokens, including typography, spacing, and motion.
+- Section 2 contains theme colors.
+- Section 16 contains responsive layout rules.
+
+The remaining sections are organized around the corresponding visual components and effects.
+
+## Updating the Portfolio
+
+Most content updates can be made without modifying the application code.
+
+| Update | File |
+|---|---|
+| Profile, work, projects, courses, and skills | `src/data/content.js` |
+| Card labels, numerals, arcana, and descriptions | `src/data/content.js` |
+| Resume | `src/data/resume.tex` |
+| Page colors and theme styling | `src/styles.css` |
+| Engraving and canvas colors | `src/theme/tokens.js` |
+| Card illustrations | `src/art/cards.jsx` |
+| Page background illustrations | `src/art/PageBackdrops.jsx` |
+| Deck box illustration | `src/art/TarotBox.jsx` |
+| Card spread layout and animation timings | `src/App.jsx` |
+
+The deck spread layouts (`FAN` and `ROWS`) and animation timings are defined as named constants near the top of `src/App.jsx`.
+
+For routine content changes, start with `src/data/content.js` or `src/data/resume.tex`.
+
