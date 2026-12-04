@@ -62,17 +62,9 @@ export const ABOUT = {
       text: "Building software that is reliable and scalable. Always open to making new connections, so feel free to reach out!"
     },
     {
-      category: "Languages",
-      text: "Java, Python, C/C++, SQL, TypeScript, JavaScript, HTML/CSS",
-    },
-    {
-      category: "Frameworks & Libraries",
-      text: "React, Next.js, Node.js, Tailwind CSS, Material-UI, Bootstrap, Three.js",
-    },
-    {
-      category: "Tools & Platforms",
-      text: "Git, Linux, Firebase, PostgreSQL, ArcGIS, VS Code, Vercel, Netlify, TouchDesigner, Figma",
-    },
+      category: "Technicals",
+      text: "Python, JavaScript, TypeScript, React, Next.js, Node.js, Java, SQL, C++, Firebase, Git, Linux, Tailwind CSS",
+    }
   ],
 };
 
