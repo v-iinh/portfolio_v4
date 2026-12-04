@@ -56,8 +56,11 @@ export const WORK = [
 ];
 
 export const ABOUT = {
-  description: "I enjoy building software that is reliable and scalable. I'm always open to making new connections and expanding my technical skills, so feel free to reach out!",
   items: [
+    {
+      category: "Overview",
+      text: "Building software that is reliable and scalable. Always open to making new connections, so feel free to reach out!"
+    },
     {
       category: "Languages",
       text: "Java, Python, C/C++, SQL, TypeScript, JavaScript, HTML/CSS",

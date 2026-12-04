@@ -36,7 +36,6 @@
   --text-sub: 16px;
   --text-body: 17px;
   --text-nav: 18px;
-  --text-lead: 19px;
   --text-entry-title: 25px;
   --text-display: clamp(34px, min(7vw, 8.4vh), 84px);
   --text-page-title: clamp(46px, 6vw, 76px);
@@ -100,7 +99,7 @@
   --color-text: #ac9d85;         /* titles, the close button, focus rings */
   --color-accent: #c8a55a;       /* eyebrows and the theme toggle */
   --color-text-soft: #ac9d85;    /* the hint and the card labels */
-  --color-text-body: #8f8b82;    /* page lead, entries and links */
+  --color-text-body: #8f8b82;    /* entries and links */
   --color-text-muted: #8f8b82;   /* dates and page navigation */
 
   /* the deck box (matches LINE and BOX in tokens.js) */
@@ -1114,24 +1113,12 @@ body {
 .flight.is-open .page-content > :nth-child(4)   { animation-delay: 0.52s; }
 .flight.is-open .page-content > :nth-child(n+5) { animation-delay: 0.62s; }
 
-.page-lead {
-  max-width: 34rem;
-  margin: var(--gap) auto 0;
-  font-size: var(--text-lead);
-  line-height: var(--leading-body);
-  color: var(--color-text-body);
-}
-
 .entries {
   margin: var(--gap) 0 0;
   padding: 0;
   list-style: none;
   text-align: left;
   border-top: var(--rule-width) solid var(--color-rule);
-}
-
-.page-lead + .entries {
-  margin-top: calc(var(--gap) * 0.8);
 }
 
 .entry {
